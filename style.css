@@ -270,10 +270,10 @@ img.avatar { object-fit: cover; object-position: 50% 22%; }
 
 /* --- mobile topbar: brand + theme on one line, nav on its own scrollable line --- */
 @media (max-width: 600px) {
-  .topbar .wrap { flex-wrap: wrap; gap: 6px 10px; padding-block: 8px; }
+  .topbar .wrap { flex-wrap: wrap; gap: 6px 10px; padding-block: 8px; width: 100%; max-width: 100%; }
   .brand { order: 1; }
   .theme-btn { order: 2; margin-inline-start: auto; }
-  .nav { order: 3; flex: 1 0 100%; padding-block: 2px; margin-inline: -4px; }
+  .nav { order: 3; flex: 1 0 100%; padding-block: 2px; margin-inline: 0; width: 100%; max-width: 100%; box-sizing: border-box; }
   .nav a { padding: 8px 12px; }
   body { overflow-x: hidden; }
 }
@@ -376,17 +376,25 @@ img.avatar { object-fit: cover; object-position: 50% 22%; }
 .team-hero .member-me{ border-color: var(--accent); background: rgba(255,255,255,.16); }
 @media (max-width: 600px){
   .team-hero{
-    padding: 22px 14px 26px;
-    background-attachment: fixed;
-    background-size: cover;
-    background-position: center 14%;
+    padding: 0 14px 26px;
+    background-color: #0a1018;
+    background-attachment: scroll;
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
   }
-  .team-hero .page-head h1{ font-size: clamp(24px, 7vw, 32px); }
+  .team-hero .page-head{ padding-top: 22px; }
+  .team-hero .page-head h1{ font-size: clamp(24px, 7vw, 32px); text-shadow: 0 2px 12px rgba(0,0,0,.75); }
+  .team-hero .page-head .lede{ text-shadow: 0 1px 10px rgba(0,0,0,.75); }
   .team-hero .page-head .lede{ font-size: 16px; }
   .team-hero::before{
     background:
-      radial-gradient(120% 80% at 50% 0%, rgba(8,12,20,.42) 0%, rgba(8,12,20,.72) 60%, rgba(8,12,20,.90) 100%),
-      linear-gradient(180deg, rgba(8,12,20,.55), rgba(8,12,20,.86));
+      linear-gradient(180deg,
+        rgba(8,12,20,.60) 0%,
+        rgba(8,12,20,.66) 24%,
+        rgba(8,12,20,.84) 40%,
+        rgba(8,12,20,.94) 52%,
+        rgba(8,12,20,.96) 100%);
   }
   .team-hero .member{ background: rgba(255,255,255,.14); }
 }
