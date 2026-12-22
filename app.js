@@ -3,6 +3,11 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- language ---------- */
+  var I18N = window.I18N || { lang: function () { return "ar"; }, t: function (s) { return s; }, refresh: function () {} };
+  var t = function (s) { return I18N.t(s); };
+  var isEN = function () { return I18N.lang() === "en"; };
+
   /* ---------- storage helpers ---------- */
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -25,20 +30,33 @@
   var PHOTO = { "Said Ragab Baz Mohamed": "img/me.jpg", "Ahmed Esmail AbdelHalim ElSayed": "img/team-ahmed-esmail.jpg", "Ahmed Karam Ali Mohamed": "img/team-ahmed-karam.jpg", "Mohamed Ayman Abdel Moneim": "img/team-mohamed-ayman.jpg", "Ibrahim Mohamed Ibrahim": "img/team-ibrahim-mohamed.jpg", "Ahmed Sayed Mahmoud Ahmed": "img/team-ahmed-sayed.jpg", "Abdul Rahman Mohammed Mahmoud": "img/team-abdulrahman.jpg", "Mohamed Fathy Abdel Rahman": "img/team-mohamed-fathy.jpg", "Ahmed Shazly Halaby": "img/team-ahmed-shazly.jpg", "Ahmed Mohamed Ragab": "img/team-ahmed-ragab.jpg", "Osama Samy Abdel Raouf": "img/team-osama.jpg" };
 
   var GLOSS = [
-    ["4G", "Fourth generation", "الجيل الرابع"], ["5G", "Fifth generation", "الجيل الخامس"],
-    ["ACP", "Automatic cell planning", "التخطيط التلقائي للخلايا"], ["BW", "Bandwidth", "عرض النطاق الترددي"],
-    ["CINR", "Carrier-to-interference-plus-noise ratio", "نسبة الحامل إلى التداخل والضوضاء"], ["DL", "Downlink", "الاتجاه الهابط (من الشبكة إلى الجهاز)"],
-    ["ENODEB", "Evolved Node B (4G Base Station)", "محطة القاعدة في 4G"], ["FDD", "Frequency division duplex", "ازدواج بتقسيم التردد"],
-    ["GNODEB", "Next-Generation Node B (5G Base Station)", "محطة القاعدة في 5G"], ["HETNET", "Heterogeneous Network", "شبكة متباينة المكونات"],
-    ["KPI", "Key performance indicator", "مؤشر الأداء الرئيسي"], ["LTE", "Long term evolution", "التطور طويل الأمد (الجيل الرابع)"],
-    ["MIMO", "Multiple input multiple output", "هوائيات متعددة للإرسال والاستقبال"], ["MMWAVE", "Millimeter Wave", "موجات المليمتر"],
-    ["MU-MIMO", "Multi-user MIMO", "MIMO متعدد المستخدمين"], ["NR", "New radio", "الراديو الجديد (واجهة هواء 5G)"],
-    ["NSA", "Non-standalone", "بنية غير مستقلة"], ["RSRP", "Reference signal received power", "قدرة إشارة المرجع المستقبلة"],
-    ["RSRQ", "Reference signal received quality", "جودة إشارة المرجع المستقبلة"], ["SA", "Standalone", "بنية مستقلة"],
-    ["SINR", "Signal to interference plus noise ratio", "نسبة الإشارة إلى التداخل والضوضاء"], ["SPM", "Standard propagation model", "نموذج الانتشار القياسي"],
-    ["SS-RSRP", "Synchronization signal reference signal received power", "قدرة إشارة المزامنة المستقبلة في 5G"], ["SU-MIMO", "Single-user MIMO", "MIMO لمستخدم واحد"],
-    ["TDD", "Time division duplex", "ازدواج بتقسيم الزمن"], ["UL", "Uplink", "الاتجاه الصاعد (من الجهاز إلى الشبكة)"],
-    ["URLLC", "Ultra-reliable low latency communication", "اتصال فائق الموثوقية ومنخفض التأخير"]
+    ["4G", "Fourth generation", "الجيل الرابع", "The fourth generation of mobile networks."],
+    ["5G", "Fifth generation", "الجيل الخامس", "The fifth generation of mobile networks."],
+    ["ACP", "Automatic cell planning", "التخطيط التلقائي للخلايا", "Automatic tuning of site and antenna settings to optimise the network."],
+    ["BW", "Bandwidth", "عرض النطاق الترددي", "The width of the frequency band a carrier uses."],
+    ["CINR", "Carrier-to-interference-plus-noise ratio", "نسبة الحامل إلى التداخل والضوضاء", "The wanted carrier power measured against interference plus noise."],
+    ["DL", "Downlink", "الاتجاه الهابط (من الشبكة إلى الجهاز)", "Transmission from the network to the device."],
+    ["ENODEB", "Evolved Node B (4G Base Station)", "محطة القاعدة في 4G", "The 4G base station."],
+    ["FDD", "Frequency division duplex", "ازدواج بتقسيم التردد", "Downlink and uplink on two separate frequencies at the same time."],
+    ["GNODEB", "Next-Generation Node B (5G Base Station)", "محطة القاعدة في 5G", "The 5G base station."],
+    ["HETNET", "Heterogeneous Network", "شبكة متباينة المكونات", "A network that mixes macrocells with small cells of several types."],
+    ["KPI", "Key performance indicator", "مؤشر الأداء الرئيسي", "A metric used to judge how well the network performs."],
+    ["LTE", "Long term evolution", "التطور طويل الأمد (الجيل الرابع)", "The 4G radio access technology."],
+    ["MIMO", "Multiple input multiple output", "هوائيات متعددة للإرسال والاستقبال", "Several antennas used for transmission and reception."],
+    ["MMWAVE", "Millimeter Wave", "موجات المليمتر", "The high-frequency bands above 24 GHz."],
+    ["MU-MIMO", "Multi-user MIMO", "MIMO متعدد المستخدمين", "MIMO serving several users at once on the same resources."],
+    ["NR", "New radio", "الراديو الجديد (واجهة هواء 5G)", "The 5G radio interface."],
+    ["NSA", "Non-standalone", "بنية غير مستقلة", "5G anchored on the 4G core for control and signalling."],
+    ["RSRP", "Reference signal received power", "قدرة إشارة المرجع المستقبلة", "The received power of the reference signal."],
+    ["RSRQ", "Reference signal received quality", "جودة إشارة المرجع المستقبلة", "The received quality of the reference signal."],
+    ["SA", "Standalone", "بنية مستقلة", "5G with its own 5G core network."],
+    ["SINR", "Signal to interference plus noise ratio", "نسبة الإشارة إلى التداخل والضوضاء", "The wanted signal measured against interference plus noise."],
+    ["SPM", "Standard propagation model", "نموذج الانتشار القياسي", "Atoll's standard propagation model."],
+    ["SS-RSRP", "Synchronization signal reference signal received power", "قدرة إشارة المزامنة المستقبلة في 5G", "The received power of the 5G synchronisation signal."],
+    ["SU-MIMO", "Single-user MIMO", "MIMO لمستخدم واحد", "MIMO serving one user at a time."],
+    ["TDD", "Time division duplex", "ازدواج بتقسيم الزمن", "Downlink and uplink on one frequency at different times."],
+    ["UL", "Uplink", "الاتجاه الصاعد (من الجهاز إلى الشبكة)", "Transmission from the device to the network."],
+    ["URLLC", "Ultra-reliable low latency communication", "اتصال فائق الموثوقية ومنخفض التأخير", "The 5G service class for critical, low-latency links."]
   ];
 
   // Table 3.3 (5G): site, height, az[3], etilt[3], mtilt[3], total
@@ -114,7 +132,7 @@
       if (a.getAttribute("data-page") === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     var page = $("#p-" + name);
-    document.title = (name === "home" ? "مشروع 4G LTE مقابل 5G NR" : page.getAttribute("data-title") + " · 4G مقابل 5G");
+    document.title = (name === "home" ? t("مشروع 4G LTE مقابل 5G NR") : page.getAttribute("data-title") + " · " + t("4G مقابل 5G"));
     if (page.querySelector("[data-rail]") && !railBuilt[name]) { buildRail(page); railBuilt[name] = true; }
     startSpy(page);
     current = name;
@@ -145,13 +163,14 @@
   function buildRail(page) {
     var content = $("[data-content]", page);
     var rail = $("[data-rail]", page);
+    $$(".rail-mobile", content).forEach(function (d) { d.remove(); });
     var hs = $$("h2[id], h3[id], .step[id]", content);
     var links = hs.map(function (h) {
       var i = headingInfo(h);
       return '<a href="#' + page.id.replace("p-", "") + '" data-target="' + h.id + '" class="' + (i.l3 ? "l3" : "") + '"><span class="no">' + i.no + '</span><span>' + i.title + '</span></a>';
     }).join("");
     rail.innerHTML = '<div class="rail-title">CONTENTS</div>' + links;
-    var d = el("details", { "class": "rail-mobile" }, '<summary>محتويات الفصل</summary><div class="rail-links">' + links + "</div>");
+    var d = el("details", { "class": "rail-mobile" }, '<summary>' + t("محتويات الفصل") + '</summary><div class="rail-links">' + links + "</div>");
     content.insertBefore(d, content.firstChild);
     $$("a[data-target]", page).forEach(function (a) {
       a.addEventListener("click", function (ev) {
@@ -210,24 +229,26 @@
   var gBody = $("#gBody"), gEmpty = $("#gEmpty");
   function renderGloss(q) {
     q = (q || "").trim().toLowerCase();
-    var rows = GLOSS.filter(function (g) { return !q || (g[0] + " " + g[1] + " " + g[2]).toLowerCase().indexOf(q) >= 0; });
+    var en = isEN();
+    var rows = GLOSS.filter(function (g) { return !q || (g[0] + " " + g[1] + " " + g[2] + " " + g[3]).toLowerCase().indexOf(q) >= 0; });
     gBody.innerHTML = rows.map(function (g) {
-      return '<tr><td class="n"><b>' + g[0] + '</b></td><td class="latin">' + g[1] + '</td><td>' + g[2] + '</td></tr>';
+      return '<tr><td class="n"><b>' + g[0] + '</b></td><td class="latin">' + g[1] + '</td><td>' + (en ? g[3] : g[2]) + '</td></tr>';
     }).join("");
     gEmpty.hidden = rows.length > 0;
   }
-  renderGloss("");
   $("#gSearch").addEventListener("input", function (e) { renderGloss(e.target.value); });
 
   /* ---------- team ---------- */
-  $("#teamGrid").innerHTML = TEAM.map(function (n) {
+  function buildTeam() {
+    $("#teamGrid").innerHTML = TEAM.map(function (n) {
     var w = n.split(" "); var ini = (w[0][0] + (w[w.length - 1][0] || "")).toUpperCase();
     var pic = PHOTO[n];
     var av = pic
       ? '<img class="avatar" src="' + pic + '" alt="' + n + '" width="40" height="40" loading="lazy">'
       : '<span class="avatar" aria-hidden="true">' + ini + '</span>';
-    return '<div class="member' + (pic ? ' member-me' : '') + '">' + av + '<span class="nm">' + n + '</span></div>';
-  }).join("");
+      return '<div class="member' + (pic ? ' member-me' : '') + '">' + av + '<span class="nm">' + n + '</span></div>';
+    }).join("");
+  }
 
   /* ---------- antenna tables + polar tool ---------- */
   function build33() {
@@ -245,7 +266,6 @@
     });
     $("#t34").innerHTML = h + "</tbody></table>";
   }
-  build33(); build34();
 
   var tech = "5g", site = 0;
   var sel = $("#antSite");
@@ -277,7 +297,10 @@
       return '<div><i style="background:' + color + '"></i><span>Sector ' + (i + 1) + ' · Azimuth <b class="num">' + a + '°</b> · ' + t + '</span></div>';
     }).join("");
     $("#sectorList").innerHTML = list;
-    $("#antMeta").innerHTML = '<span class="latin">Site ' + site + '</span>، ارتفاع الهوائي <span class="num">45 m</span>.' + (tech === "5g" ? ' قيمة Total Tilt في الجدول: <span class="num">' + row[4] + '°</span>.' : '') + ' المروحة الباهتة (±30°) للتوضيح البصري فقط وليست عرض حزمة من الكتاب.';
+    var tilt = tech === "5g" ? row[4] : null;
+    $("#antMeta").innerHTML = isEN()
+      ? '<span class="latin">Site ' + site + '</span>, antenna height <span class="num">45 m</span>.' + (tilt !== null ? ' The Total Tilt value in the table: <span class="num">' + tilt + '°</span>.' : '') + ' The faded sector fan (±30°) is for visual illustration only and is not a beam pattern from the book.'
+      : '<span class="latin">Site ' + site + '</span>، ارتفاع الهوائي <span class="num">45 m</span>.' + (tilt !== null ? ' قيمة Total Tilt في الجدول: <span class="num">' + tilt + '°</span>.' : '') + ' المروحة الباهتة (±30°) للتوضيح البصري فقط وليست عرض حزمة من الكتاب.';
   }
   $$("#antTool [data-tech]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -287,7 +310,6 @@
     });
   });
   sel.addEventListener("change", function () { site = +sel.value; drawPolar(); });
-  fillSites(); drawPolar();
 
   /* ---------- field tests (Table 4.4) ---------- */
   var fa = 0, fs = 0;
@@ -315,17 +337,34 @@
     });
     $("#fBars").innerHTML = html;
   }
-  drawField();
-  (function build44() {
-    var h = '<table><thead><tr><th>المنطقة</th><th>الخدمة</th>' + METRICS.map(function (m) { return '<th class="n">' + m + ' <span class="g4">4G</span>/<span class="g5">5G</span></th>'; }).join("") + '</tr></thead><tbody>';
+  function build44() {
+    var h = '<table><thead><tr><th>' + t("المنطقة") + '</th><th>' + t("الخدمة") + '</th>' + METRICS.map(function (m) { return '<th class="n">' + m + ' <span class="g4">4G</span>/<span class="g5">5G</span></th>'; }).join("") + '</tr></thead><tbody>';
     AREAS.forEach(function (a) {
       SVCS.forEach(function (s, si) {
         h += '<tr>' + (si === 0 ? '<th scope="row" rowspan="4">' + a + '</th>' : '') + '<td>' + s + '</td>' + T44[a][si].map(function (m) { return '<td class="n"><span class="g4">' + m[0] + '</span> / <span class="g5">' + m[1] + '</span></td>'; }).join("") + '</tr>';
       });
     });
     $("#t44").innerHTML = h + "</tbody></table>";
-  })();
+  }
+
+  /* ---------- render everything (also after a language switch) ---------- */
+  function renderAll() {
+    renderGloss($("#gSearch").value);
+    buildTeam();
+    build33(); build34();
+    fillSites(); drawPolar();
+    drawField(); build44();
+    if (current) {
+      railBuilt = {};
+      var page = $("#p-" + current);
+      buildRail(page); railBuilt[current] = true; startSpy(page);
+      route("#" + current, { keepScroll: true });
+    }
+    I18N.refresh();
+  }
+  document.addEventListener("langchange", function () { renderAll(); });
 
   /* ---------- go ---------- */
+  renderAll();
   route(location.hash, { keepScroll: true });
 })();
