@@ -533,3 +533,9 @@ html[dir="ltr"] .big .arrow { display: inline-block; transform: scaleX(-1); }
   .sim-mobile{ display:block; }
   .sim-actions .btn{ justify-content:center; width:100%; }
 }
+.video-block{ margin:16px 0 0; }
+.video-block video{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius); background:#0d1420; }
+.video-block figcaption{ margin-top:12px; color:var(--ink-2); font-size:14px; line-height:1.8; }
+.video-block figcaption p{ margin:0 0 8px; }
+.video-block figcaption p:last-child{ margin-bottom:0; }
+.video-block figcaption .note{ font-size:13px; }

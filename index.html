@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261222j">
+<link rel="stylesheet" href="style.css?v=20261222k">
 </head>
 <body>
 
@@ -1144,7 +1144,7 @@
     <div class="page-head">
       <div class="eyebrow">Atoll · 3D coverage</div>
       <h1>المحاكاة</h1>
-      <p class="lede">ثلاثة عروض ثلاثية الأبعاد من Atoll: تغطية 4G RSRP، وتغطية 5G SS-RSRP، وعرض ثالث يجمع الشبكتين ويقول أيّهما أقوى في كل نقطة. الارتفاع واللون يمثلان مستوى الإشارة، وليس تضاريس الأرض.</p>
+      <p class="lede">ثلاثة عروض ثلاثية الأبعاد من Atoll: تغطية 4G RSRP، وتغطية 5G SS-RSRP، وعرض ثالث يجمع الشبكتين ويقول أيّهما أقوى في كل نقطة. الارتفاع واللون يمثلان مستوى الإشارة، وليس تضاريس الأرض. وفي آخر الصفحة فيديو بيشرح إزاي الموبيل بيتنقل من شبكة <span class="latin g4">4G</span> لشبكة <span class="latin g5">5G</span>.</p>
     </div>
 
     <div class="block" style="margin-top:0">
@@ -1199,6 +1199,23 @@
       </div>
       <div class="callout"><p>الارتفاع نسبي وليس مقياساً مطلقاً: نفس شريط الارتفاع على الشبكتين، فالفرق بين <span class="g4">4G</span> و<span class="g5">5G</span> يظهر في اللون وشكل السطح قبل ارتفاعه.</p></div>
       <p class="sim-hint">على الموبايل بيظهر هنا خريطة التغطية المسطحة، والزر بيفتح العرض ثلاثي الأبعاد على الشاشة كلها مع تكبير بإصبعين وسحب للتدوير.</p>
+    </div>
+
+    <div class="block">
+      <h2>فيديو: إزاي الموبيل بيتنقل من 4G إلى 5G؟</h2>
+      <div class="prose">
+        <p>مشهد متحرك بيشرح الـ<span class="latin">Inter-RAT Handover</span>: الموبيل بيبدأ على شبكة <span class="latin g4">4G</span>، ولما إشارة الـ<span class="latin g4">4G</span> تضعف وإشارة الـ<span class="latin g5">5G</span> تبقى أقوى، الشبكة بتنقله لموقع <span class="latin g5">5G</span> من غير ما الجلسة تقطع.</p>
+      </div>
+      <figure class="video-block">
+        <video controls playsinline preload="none" poster="handover-4g-5g-poster.jpg" width="1280" height="720" title="انتقال الموبيل من 4G إلى 5G" aria-label="فيديو يشرح انتقال الموبيل من شبكة 4G إلى شبكة 5G خطوة بخطوة">
+          <source src="handover-4g-5g.mp4" type="video/mp4">
+          <p>متصفحك مش بيشغّل الفيديو ده. <a href="handover-4g-5g.mp4">نزّله من هنا</a>.</p>
+        </video>
+        <figcaption>
+          <p>سبع خطوات في 53 ثانية: قياس ← تقرير ← قرار ← تجهيز ← أمر ← اتصال ← تأكيد. المشهد ده لشبكة <span class="latin">5G SA</span> (مستقلة)؛ وفي <span class="latin">5G NSA</span> الموبيل بيفضل على <span class="latin g4">4G</span> وبيضيف <span class="latin g5">5G</span> جنبها <span class="latin">(EN-DC)</span>.</p>
+          <p class="note">الأرقام والعتبات اللي في الفيديو توضيحية للشرح، والشبكة هي اللي بتحددها، ودي مش مخرجات من <span class="latin">Atoll</span>.</p>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1283,8 +1300,8 @@
 </div></footer>
 
 <div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
-<script src="i18n.js?v=20261222j"></script>
-<script src="app.js?v=20261222j"></script>
+<script src="i18n.js?v=20261222k"></script>
+<script src="app.js?v=20261222k"></script>
 </body>
 </html>
 
