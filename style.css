@@ -276,6 +276,7 @@ img.avatar { object-fit: cover; object-position: 50% 22%; }
   .nav { order: 3; flex: 1 0 100%; padding-block: 2px; margin-inline: -4px; }
   .nav a { padding: 8px 12px; }
   body { overflow-x: hidden; }
+}
 /* --- tables on phones: wrap inside the screen instead of being clipped ---
    Cells wrap instead of running off the edge, headers stop being forced onto one
    line, and the widest numeric tables scroll inside their own card with the row
@@ -295,4 +296,41 @@ img.avatar { object-fit: cover; object-position: 50% 22%; }
   table:has(thead th:nth-child(6)) { font-size: 12px; }
   table:has(thead th:nth-child(6)) th,
   table:has(thead th:nth-child(6)) td { padding: 6px 6px; }
+}
+
+
+
+/* --- phone tables, pass 2: fit the phone instead of clipping --- */
+@media (max-width: 600px) {
+  .tbl-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+  .tbl-wrap table { width: 100%; table-layout: fixed; font-size: 11.5px; }
+  .tbl-wrap caption { font-size: 12px; line-height: 1.4; padding: 8px 6px 6px; }
+  /* a soft shadow on the edge that has more table behind it */
+  .tbl-wrap {
+    background:
+      linear-gradient(to right, rgba(0,0,0,.10), rgba(0,0,0,0)) left center,
+      linear-gradient(to left, rgba(0,0,0,.10), rgba(0,0,0,0)) right center,
+      radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.10), rgba(0,0,0,0)) left center,
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.10), rgba(0,0,0,0)) right center;
+    background-repeat: no-repeat;
+    background-size: 26px 100%, 26px 100%, 14px 100%, 14px 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+  /* caption: keep the table number as its own run so English titles stop
+     running straight into it */
+  .tbl-wrap caption .no { display: inline-block; margin-inline-end: .5em; }
+  .tbl-wrap th, .tbl-wrap td { padding: 5px 4px; line-height: 1.35; overflow-wrap: break-word; }
+  .tbl-wrap td.n, .tbl-wrap th.n { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .tbl-wrap thead th { font-size: 10.5px; line-height: 1.2; }
+  .tbl-wrap tbody th { font-size: 11.5px; }
+  .tbl-wrap:has(thead th:nth-child(6)) table { font-size: 10.5px; }
+  .tbl-wrap:has(thead th:nth-child(6)) th,
+  .tbl-wrap:has(thead th:nth-child(6)) td { padding: 4px 3px; }
+  .tbl-wrap:has(thead th:nth-child(7)) table { font-size: 10px; }
+  .tbl-wrap:has(thead th:nth-child(7)) th,
+  .tbl-wrap:has(thead th:nth-child(7)) td { padding: 4px 2px; }
+  /* 8+ columns: keep a legible size, scroll inside the card, and say so */
+  .tbl-wrap:has(thead th:nth-child(8)) table { width: max-content; min-width: 100%; table-layout: auto; font-size: 11px; }
+  .tbl-wrap:has(thead th:nth-child(8)) th,
+  .tbl-wrap:has(thead th:nth-child(8)) td { white-space: nowrap; padding: 5px 5px; }
 }
