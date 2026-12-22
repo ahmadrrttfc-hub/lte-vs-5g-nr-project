@@ -267,3 +267,13 @@ img.avatar { object-fit: cover; object-position: 50% 22%; }
 .member-me { border-color: var(--accent); }
 .member-me .avatar { width: 84px; height: 84px; }
 .member-me .nm { font-size: 17px; font-weight: 600; }
+
+/* --- mobile topbar: brand + theme on one line, nav on its own scrollable line --- */
+@media (max-width: 600px) {
+  .topbar .wrap { flex-wrap: wrap; gap: 6px 10px; padding-block: 8px; }
+  .brand { order: 1; }
+  .theme-btn { order: 2; margin-inline-start: auto; }
+  .nav { order: 3; flex: 1 0 100%; padding-block: 2px; margin-inline: -4px; }
+  .nav a { padding: 8px 12px; }
+  body { overflow-x: hidden; }
+}
