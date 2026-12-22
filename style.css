@@ -460,3 +460,9 @@ html[dir="ltr"] .rail { top: calc(118px + env(safe-area-inset-top, 0px)); max-he
 
 /* long reference URLs wrap instead of pushing the page sideways */
 .prose a { overflow-wrap: anywhere; }
+
+/* his name in the team grid opens his LinkedIn profile */
+.member a.nm { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.member a.nm:hover, .member a.nm:focus-visible { text-decoration-thickness: 2px; }
+.team-hero .member a.nm { text-decoration-color: rgba(255, 255, 255, .55); }
+.team-hero .member a.nm:hover, .team-hero .member a.nm:focus-visible { text-decoration-color: #fff; }
