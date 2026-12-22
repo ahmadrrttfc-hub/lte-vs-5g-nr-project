@@ -212,6 +212,7 @@ tbody th { font-weight: 500; background: transparent; color: var(--ink); white-s
 /* team */
 .team { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 14px; }
 .member { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+img.avatar { object-fit: cover; object-position: 50% 22%; }
 .avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); direction: ltr; }
 .member .nm { direction: ltr; text-align: start; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; font-family: var(--font-body); }
 .people { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
@@ -262,3 +263,7 @@ tbody th { font-weight: 500; background: transparent; color: var(--ink); white-s
 .nav a { padding: 6px 10px; }
 .theme-btn { display: grid; place-items: center; }
 .sector-list div span { direction: ltr; unicode-bidi: isolate; text-align: right; }
+
+.member-me { border-color: var(--accent); }
+.member-me .avatar { width: 84px; height: 84px; }
+.member-me .nm { font-size: 17px; font-weight: 600; }
