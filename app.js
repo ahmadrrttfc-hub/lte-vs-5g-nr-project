@@ -239,6 +239,9 @@
   $("#gSearch").addEventListener("input", function (e) { renderGloss(e.target.value); });
 
   /* ---------- team ---------- */
+  var ME = "Said Ragab Baz Mohamed";
+  var ME_LINK = "https://www.linkedin.com/in/said-bazoo-1b0592357";
+
   function buildTeam() {
     $("#teamGrid").innerHTML = TEAM.map(function (n) {
     var w = n.split(" "); var ini = (w[0][0] + (w[w.length - 1][0] || "")).toUpperCase();
@@ -246,7 +249,10 @@
     var av = pic
       ? '<img class="avatar" src="' + pic + '" alt="' + n + '" width="40" height="40" loading="lazy">'
       : '<span class="avatar" aria-hidden="true">' + ini + '</span>';
-      return '<div class="member' + (pic ? ' member-me' : '') + '">' + av + '<span class="nm">' + n + '</span></div>';
+      var nm = n === ME
+        ? '<a class="nm nm-link" href="' + ME_LINK + '" target="_blank" rel="noopener noreferrer">' + n + '</a>'
+        : '<span class="nm">' + n + '</span>';
+      return '<div class="member' + (pic ? ' member-me' : '') + '">' + av + nm + '</div>';
     }).join("");
   }
 
