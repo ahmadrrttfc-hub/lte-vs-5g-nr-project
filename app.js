@@ -22,7 +22,7 @@
   /* ---------- data ---------- */
   var TEAM = ["Ahmed Esmail AbdelHalim ElSayed", "Ahmed Mohamed Ragab", "Ahmed Sayed Mahmoud Ahmed", "Ahmed Shazly Halaby", "Amany Mohamed Mohamed Ail", "Abdul Rahman Mohammed Mahmoud", "Ibrahim Mohamed Ibrahim", "Ahmed Karam Ali Mohamed", "Mariam Wael Nassim", "Martina Nabil Samy Rizq", "Mohamed Ayman Abdel Moneim", "Mohamed Fathy Abdel Rahman", "Osama Samy Abdel Raouf", "Said Ragab Baz Mohamed"];
 
-  var PHOTO = { "Said Ragab Baz Mohamed": "img/me.jpg", "Ahmed Esmail AbdelHalim ElSayed": "img/team-ahmed-esmail.jpg" };
+  var PHOTO = { "Said Ragab Baz Mohamed": "img/me.jpg", "Ahmed Esmail AbdelHalim ElSayed": "img/team-ahmed-esmail.jpg", "Ahmed Karam Ali Mohamed": "img/team-ahmed-karam.jpg", "Mohamed Ayman Abdel Moneim": "img/team-mohamed-ayman.jpg", "Ibrahim Mohamed Ibrahim": "img/team-ibrahim-mohamed.jpg" };
 
   var GLOSS = [
     ["4G", "Fourth generation", "الجيل الرابع"], ["5G", "Fifth generation", "الجيل الخامس"],
