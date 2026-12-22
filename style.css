@@ -514,6 +514,7 @@ html[dir="ltr"] .big .arrow { display: inline-block; transform: scaleX(-1); }
 .contact-item { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); text-decoration: none; min-width: 0; }
 .contact-item:hover, .contact-item:focus-visible { border-color: var(--ink-2); background: var(--surface-2); }
 .contact-item svg { flex: none; color: var(--ink-2); }
+.contact-item .ci-logo { flex: none; width: 20px; height: 20px; object-fit: contain; }
 .contact-item .txt { display: grid; gap: 1px; min-width: 0; }
 .contact-item .lbl { font-size: 14.5px; font-weight: 500; line-height: 1.4; }
 .contact-item .val { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; line-height: 1.4; }
