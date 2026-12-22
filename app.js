@@ -124,6 +124,83 @@
     try { navEl.scrollBy({ left: d }); } catch (e) { navEl.scrollLeft += d; }
   }
 
+  /* ---------- nav strip: gentle continuous auto-scroll ---------- */
+  /* The strip of page buttons is wider than the screen, so instead of sitting
+     still with a scrollbar it drifts slowly and turns back at each end. It
+     stops whenever the visitor is reading or steering it: on hover, on focus,
+     on touch or wheel, and while the tab is hidden. Motion is off entirely for
+     prefers-reduced-motion. */
+  var navAuto = (function () {
+    var navEl = $("#nav");
+    if (!navEl || !window.requestAnimationFrame) return { hold: function () {}, refresh: function () {} };
+    var SPEED = 26;    /* px per second - slow enough to read the labels */
+    var HOLD = 3200;   /* ms of quiet after the visitor touches the strip */
+    var EDGE = 1100;   /* ms of quiet at each end before turning back */
+    var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var dir = window.getComputedStyle && getComputedStyle(navEl).direction === "rtl" ? -1 : 1;
+    var acc = 0, last = 0, raf = 0, holdUntil = 0, edgeUntil = 0, hovering = false, moved = false;
+    var focused = false, softFocus = false;
+
+    function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+    function overflow() { return navEl.scrollWidth - navEl.clientWidth; }
+    function still() { return !!document.hidden || hovering || focused || overflow() < 8; }
+
+    function tick(stamp) {
+      raf = requestAnimationFrame(tick);
+      if (!last) { last = stamp; return; }
+      var dt = Math.min(80, stamp - last);
+      last = stamp;
+      if (still() || stamp < holdUntil || stamp < edgeUntil) return;
+      acc += SPEED * dt / 1000;
+      var step = Math.floor(acc);
+      if (step < 1) return;
+      acc -= step;
+      var first = navEl.firstElementChild;
+      if (!first) return;
+      /* Move by physical pixels and watch whether the strip really moved, so the
+         same code turns the right way in Arabic (rtl) and English (ltr) whatever
+         the browser's rtl scroll model: no movement means an end, so turn back. */
+      var before = first.getBoundingClientRect().left;
+      try { navEl.scrollBy(dir * step, 0); } catch (e) { navEl.scrollLeft += dir * step; }
+      if (Math.abs(first.getBoundingClientRect().left - before) < 0.5) {
+        dir = -dir;
+        if (moved) { edgeUntil = stamp + EDGE; moved = false; }
+      } else { moved = true; }
+    }
+    function start() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    function hold(ms) { holdUntil = now() + (ms || HOLD); }
+    function refresh() {
+      if ((reduce && reduce.matches) || overflow() < 8) { stop(); return; }
+      start();
+    }
+
+    /* A mouse resting on the strip pauses it; a finger does not (it gets the
+       short hold below instead, so the strip never sticks after a tap). */
+    navEl.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovering = true; });
+    navEl.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hovering = false; hold(600); } });
+    ["pointerdown", "touchstart", "wheel"].forEach(function (ev) {
+      navEl.addEventListener(ev, function () { hold(HOLD); }, { passive: true });
+    });
+    /* A tap or a click puts focus on the link it hit; that is not someone reading
+       with the keyboard, so it only earns the short hold. Keyboard focus holds
+       the strip still for as long as the focus stays on it. */
+    navEl.addEventListener("pointerdown", function () {
+      softFocus = true;
+      setTimeout(function () { softFocus = false; }, 1200);
+    }, { passive: true });
+    navEl.addEventListener("focusin", function () { if (!softFocus) focused = true; hold(HOLD); });
+    navEl.addEventListener("focusout", function () {
+      setTimeout(function () { focused = navEl.contains(document.activeElement); }, 0);
+    });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) hold(400); });
+    window.addEventListener("resize", refresh);
+    document.addEventListener("langchange", function () { hold(900); refresh(); });
+    if (reduce && reduce.addEventListener) reduce.addEventListener("change", refresh);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    return { hold: hold, refresh: refresh };
+  })();
+
   function route(hash, opts) {
     var name = (hash || "").replace("#", "");
     if (ids.indexOf(name) < 0) name = "home";
@@ -145,6 +222,7 @@
     alignNav();
     requestAnimationFrame(alignNav);
     setTimeout(alignNav, 250);
+    navAuto.hold(3000);   /* let the visitor see where the active page sits */
   }
   window.addEventListener("hashchange", function () { route(location.hash); });
 
@@ -377,4 +455,5 @@
   /* ---------- go ---------- */
   renderAll();
   route(location.hash, { keepScroll: true });
+  navAuto.refresh();
 })();

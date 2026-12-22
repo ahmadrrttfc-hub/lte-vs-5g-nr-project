@@ -55,7 +55,11 @@ p { margin: 0 0 1em; }
 .topbar .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .brand svg { flex: none; }
-.nav { display: flex; gap: 0; overflow-x: auto; min-width: 0; flex: 1; scrollbar-width: thin; padding-block: 8px; }
+/* The strip of page buttons moves on its own (app.js drives the scroll).
+   No visible scrollbar: it is a moving ribbon, not a box to drag. It still
+   scrolls by touch, wheel and keyboard, and a drag does not fight the motion. */
+.nav { display: flex; gap: 0; overflow-x: auto; min-width: 0; flex: 1; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; padding-block: 8px; }
+.nav::-webkit-scrollbar { width: 0; height: 0; }
 .nav a { white-space: nowrap; padding: 6px 12px; border-radius: 8px; text-decoration: none; color: var(--ink-2); font-size: 15px; font-weight: 500; }
 .nav a:hover { background: var(--surface-2); color: var(--ink); }
 .nav a[aria-current="page"] { background: var(--ink); color: var(--bg); }
