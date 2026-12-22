@@ -22,6 +22,8 @@
   /* ---------- data ---------- */
   var TEAM = ["Ahmed Esmail AbdelHalim ElSayed", "Ahmed Mohamed Ragab", "Ahmed Sayed Mahmoud Ahmed", "Ahmed Shazly Halaby", "Amany Mohamed Mohamed Ail", "Abdul Rahman Mohammed Mahmoud", "Ibrahim Mohamed Ibrahim", "Ahmed Karam Ali Mohamed", "Mariam Wael Nassim", "Martina Nabil Samy Rizq", "Mohamed Ayman Abdel Moneim", "Mohamed Fathy Abdel Rahman", "Osama Samy Abdel Raouf", "Said Ragab Baz Mohamed"];
 
+  var PHOTO = { "Said Ragab Baz Mohamed": "img/me.jpg" };
+
   var GLOSS = [
     ["4G", "Fourth generation", "الجيل الرابع"], ["5G", "Fifth generation", "الجيل الخامس"],
     ["ACP", "Automatic cell planning", "التخطيط التلقائي للخلايا"], ["BW", "Bandwidth", "عرض النطاق الترددي"],
@@ -208,7 +210,11 @@
   /* ---------- team ---------- */
   $("#teamGrid").innerHTML = TEAM.map(function (n) {
     var w = n.split(" "); var ini = (w[0][0] + (w[w.length - 1][0] || "")).toUpperCase();
-    return '<div class="member"><span class="avatar" aria-hidden="true">' + ini + '</span><span class="nm">' + n + '</span></div>';
+    var pic = PHOTO[n];
+    var av = pic
+      ? '<img class="avatar" src="' + pic + '" alt="' + n + '" width="40" height="40" loading="lazy">'
+      : '<span class="avatar" aria-hidden="true">' + ini + '</span>';
+    return '<div class="member' + (pic ? ' member-me' : '') + '">' + av + '<span class="nm">' + n + '</span></div>';
   }).join("");
 
   /* ---------- antenna tables + polar tool ---------- */
