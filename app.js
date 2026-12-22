@@ -95,6 +95,17 @@
   var spy = null;
   var railBuilt = {};
 
+  function alignNav() {
+    var active = $("#nav a[aria-current]");
+    var navEl = $("#nav");
+    if (!active || !navEl) return;
+    var nr = navEl.getBoundingClientRect(), ar = active.getBoundingClientRect(), pad = 16, d = 0;
+    if (ar.left < nr.left + pad) d = ar.left - (nr.left + pad);
+    else if (ar.right > nr.right - pad) d = ar.right - (nr.right - pad);
+    if (!d) return;
+    try { navEl.scrollBy({ left: d }); } catch (e) { navEl.scrollLeft += d; }
+  }
+
   function route(hash, opts) {
     var name = (hash || "").replace("#", "");
     if (ids.indexOf(name) < 0) name = "home";
@@ -108,8 +119,9 @@
     startSpy(page);
     current = name;
     if (!(opts && opts.keepScroll)) window.scrollTo(0, 0);
-    var active = $("#nav a[aria-current]");
-    if (active && active.scrollIntoView) { try { active.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }
+    alignNav();
+    requestAnimationFrame(alignNav);
+    setTimeout(alignNav, 250);
   }
   window.addEventListener("hashchange", function () { route(location.hash); });
 
