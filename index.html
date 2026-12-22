@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261222k">
+<link rel="stylesheet" href="style.css?v=20261222l">
 </head>
 <body>
 
@@ -645,6 +645,22 @@
       <h1>الفصل الثالث: المنهجية</h1>
       <p class="lede">كيف صممنا الشبكتين وشغّلنا المحاكاة بحيث تكون المقارنة عادلة: المنطقة، والمعاملات، وخطوات العمل داخل Atoll.</p>
     </div>
+    <div class="block" style="margin-top:0">
+      <h2>فيديو: المشروع ومنطقة الدراسة</h2>
+      <div class="prose">
+        <p>مدخل سريع للفصل قبل التفاصيل: خمسة عشر ثانية من الجو على العاصمة الإدارية الجديدة، وآخر الفيديو تغطية <span class="latin g4">4G</span> و<span class="latin g5">5G</span> على نفس المنطقة. الأرقام اللي جوه الفصل هي اللي من <span class="latin">Atoll</span>.</p>
+      </div>
+      <figure class="video-block">
+        <video controls playsinline preload="none" poster="intro-flyin-4g-5g-poster.jpg" width="1280" height="720" title="مقدمة المشروع: من السحاب إلى العاصمة الإدارية الجديدة" aria-label="فيديو مقدمة قصير: نزول من السحاب على العاصمة الإدارية، ثم مواقع الشبكة، ثم تغطية 4G و5G">
+          <source src="intro-flyin-4g-5g.mp4" type="video/mp4">
+          <p>المتصفح ده مش قادر يشغّل الفيديو. <a href="intro-flyin-4g-5g.mp4">حمّله من هنا</a>.</p>
+        </video>
+        <figcaption>
+          <p>الفيديو بيفتح من فوق السحاب وينزل على مجسم المنطقة، بيبيّن الثمانية مواقع <span class="latin g4">4G</span> والستة عشر موقع <span class="latin g5">5G</span>، وبعدها تغطية كل شبكة لوحدها.</p>
+        </figcaption>
+      </figure>
+    </div>
+
     <div class="chapter">
       <aside class="rail" data-rail></aside>
       <div class="prose" data-content>
@@ -661,6 +677,16 @@
           <h3 id="s3-2-2"><span class="no">3.2.2</span> منطقة الدراسة</h3>
           <p>يمثل السيناريو بيئة حضرية كثيفة: كثافة مستخدمين عالية، ومبانٍ كثيفة، وارتفاعات متباينة للعوائق، وطلب مرتفع على الحركة. استُوردت إلى Atoll خريطة رقمية تضم بيانات الغطاء الأرضي <span class="latin">Clutter</span> وارتفاع التضاريس وبيانات المباني الاتجاهية لنمذجة ظروف الانتشار بدقة. تمتد المنطقة نحو <span class="latin num">17.3 km × 6.9 km</span> وتمثل حياً متروبوليتانياً نموذجياً، وهي في العاصمة الإدارية الجديدة، شمال شرق القاهرة الكبرى.</p>
           <figure class="fig"><button type="button" data-zoom="img/f3-1.jpg"><img src="img/f3-1.jpg" alt="صورة جوية لمنطقة الدراسة في العاصمة الإدارية الجديدة" loading="lazy"></button><figcaption><span class="no">Figure 3.1</span> The New Administrative Capital</figcaption></figure>
+          <figure class="video-block">
+            <video controls playsinline preload="none" poster="intro-flyin-4g-5g-poster.jpg" width="1280" height="720" title="منطقة الدراسة من الجو" aria-label="فيديو لمنطقة الدراسة من الجو مع مواقع الشبكتين وتغطية 4G و5G">
+              <source src="intro-flyin-4g-5g.mp4" type="video/mp4">
+              <p>المتصفح ده مش قادر يشغّل الفيديو. <a href="intro-flyin-4g-5g.mp4">حمّله من هنا</a>.</p>
+            </video>
+            <figcaption>
+              <p>نفس المنطقة من الجو: الكاميرا نازلة على المجسم اللي اتعملت عليه المحاكاة، ومواقع الشبكتين ظاهرة عليه زي الشكلين 3.3 و3.4.</p>
+              <p class="note">الغطاء في الفيديو للشكل العام؛ خرائط التغطية التفصيلية في الفصل الرابع.</p>
+            </figcaption>
+          </figure>
           <div class="tbl-wrap"><table>
             <caption><span class="no">Figure 3.2</span>إحداثيات الزوايا الأربع لمنطقة الدراسة (المساحة المعروضة في Atoll: 119.24 km²)</caption>
             <thead><tr><th>النقطة</th><th class="n">خط الطول (East)</th><th class="n">دائرة العرض (North)</th><th>الموقع</th></tr></thead>
@@ -1300,8 +1326,8 @@
 </div></footer>
 
 <div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
-<script src="i18n.js?v=20261222k"></script>
-<script src="app.js?v=20261222k"></script>
+<script src="i18n.js?v=20261222l"></script>
+<script src="app.js?v=20261222l"></script>
 </body>
 </html>
 
