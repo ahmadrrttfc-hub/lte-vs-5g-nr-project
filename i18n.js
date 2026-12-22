@@ -605,6 +605,7 @@
     var all = document.body.querySelectorAll("*");
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
+      if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "TITLE" || el.tagName === "NOSCRIPT") continue;
       if (isSeen(el)) continue;
       if (!AR.test(el.textContent)) continue;
       var parent = el.parentElement;
