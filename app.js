@@ -128,6 +128,11 @@
     var name = (hash || "").replace("#", "");
     if (ids.indexOf(name) < 0) name = "home";
     PAGES.forEach(function (p) { p.hidden = p.id !== "p-" + name; });
+    var shown = document.getElementById("p-" + name);
+    if (shown) $$("iframe[data-src]", shown).forEach(function (f) {
+      if (f.src || f.offsetParent === null) return;
+      f.src = f.getAttribute("data-src");
+    });
     $$("#nav a").forEach(function (a) {
       if (a.getAttribute("data-page") === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });

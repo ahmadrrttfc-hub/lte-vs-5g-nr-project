@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261222g">
+<link rel="stylesheet" href="style.css?v=20261222h">
 </head>
 <body>
 
@@ -36,6 +36,7 @@
       <a href="#supervisors" data-page="supervisors">المشرفون</a>
       <a href="#team" data-page="team">المنفذون</a>
       <a href="#book" data-page="book">الكتاب</a>
+      <a href="#simulation" data-page="simulation">المحاكاة</a>
     </nav>
     <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English" title="Switch to English" lang="en">EN</button>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن" title="تبديل الوضع"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2a7 7 0 0 0 0 14z" fill="currentColor"/></svg></button>
@@ -773,6 +774,7 @@
             <input type="range" min="0" max="100" value="50" aria-label="اسحب للمقارنة بين خريطة تغطية 4G وخريطة تغطية 5G">
           </div>
           <p class="cmp-cap">يسار الشريط: <span class="g4">4G</span>. يمين الشريط: <span class="g5">5G</span>. اللون يدل على قوة الإشارة: الأحمر والأصفر إشارة أقوى، والأزرق والأزرق الداكن إشارة أضعف.</p>
+          <a class="btn ghost" href="#simulation" style="margin-top:14px">شوف التغطية بشكل ثلاثي الأبعاد</a>
 
           <div class="tool">
             <h3>جدول 4.1: مقارنة أداء التغطية</h3>
@@ -1135,6 +1137,52 @@
   </div>
 </section>
 
+<!-- ============================ SIMULATION ============================ -->
+<section class="page" id="p-simulation" data-title="المحاكاة" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Atoll · 3D coverage</div>
+      <h1>المحاكاة</h1>
+      <p class="lede">خريطتا التغطية من Atoll بشكل ثلاثي الأبعاد: 4G RSRP و5G SS-RSRP على نفس المدينة. الارتفاع واللون يمثلان مستوى الإشارة، وليس تضاريس الأرض.</p>
+    </div>
+
+    <div class="block" style="margin-top:0">
+      <h2>4G LTE · RSRP</h2>
+      <div class="prose">
+        <p>سطح المدينة مرفوع بمقدار مستوى <span class="latin">RSRP</span> عند كل نقطة، ومغطى بخريطة Atoll نفسها بألوانها. مواقع المحطات ظاهرة بأسمائها فوق السطح.</p>
+      </div>
+      <div class="sim-frame"><iframe data-src="coverage-4g-3d.html" title="تغطية 4G RSRP بشكل ثلاثي الأبعاد" loading="lazy"></iframe></div>
+      <img class="sim-poster" src="img/f4-1.jpg" width="1289" height="530" alt="خريطة تغطية RSRP لشبكة 4G في العاصمة الإدارية الجديدة" loading="lazy" decoding="async">
+      <div class="sim-actions"><a class="btn" href="coverage-4g-3d.html" target="_blank" rel="noopener">افتح العرض ثلاثي الأبعاد كامل الشاشة</a></div>
+      <p class="sim-hint">نفس خريطة الشكل 4.1 في الكتاب، بس السطح مرفوع بمقدار الإشارة.</p>
+    </div>
+
+    <div class="block">
+      <h2>5G NR · SS-RSRP</h2>
+      <div class="prose">
+        <p>نفس السطح لكن بمستوى <span class="latin">SS-RSRP</span> وستة عشر موقع <span class="latin">gNodeB</span>، وحول حافة السطح جدار ينزل إلى الأرض ليبين شكل الإشارة من الجانب.</p>
+      </div>
+      <div class="sim-frame"><iframe data-src="coverage-5g-3d.html" title="تغطية 5G SS-RSRP بشكل ثلاثي الأبعاد" loading="lazy"></iframe></div>
+      <img class="sim-poster" src="img/f4-2.jpg" width="1291" height="533" alt="خريطة تغطية SS-RSRP لشبكة 5G في نفس المنطقة" loading="lazy" decoding="async">
+      <div class="sim-actions"><a class="btn" href="coverage-5g-3d.html" target="_blank" rel="noopener">افتح العرض ثلاثي الأبعاد كامل الشاشة</a></div>
+      <p class="sim-hint">نفس خريطة الشكل 4.2 في الكتاب، بس السطح مرفوع بمقدار الإشارة.</p>
+    </div>
+
+    <div class="block">
+      <h2>كيف تقرأ العرض؟</h2>
+      <div class="prose">
+        <ul class="list">
+          <li>اسحب بالماوس أو بالإصبع لتدوير المشهد، والعجلة أو إصبعان للتكبير والتصغير.</li>
+          <li>شريط «الارتفاع» يكبّر السطح رأسياً فقط، ولا يغيّر الألوان.</li>
+          <li>«دوران تلقائي» يلف المشهد وحده، و«من فوق» و«منظور مائل» يغيّران زاوية الكاميرا.</li>
+        </ul>
+      </div>
+      <div class="callout"><p>الارتفاع نسبي وليس مقياساً مطلقاً: نفس شريط الارتفاع على الشبكتين، فالفرق بين <span class="g4">4G</span> و<span class="g5">5G</span> يظهر في اللون وشكل السطح قبل ارتفاعه.</p></div>
+      <p class="sim-hint">على الموبايل بيظهر هنا خريطة التغطية المسطحة، والزر بيفتح العرض ثلاثي الأبعاد على الشاشة كلها مع تكبير بإصبعين وسحب للتدوير.</p>
+    </div>
+  </div>
+</section>
+
 
 <!-- ============================ MINUTE ============================ -->
 <section class="page" id="p-minute" data-title="المشروع في دقيقة" hidden>
@@ -1215,8 +1263,8 @@
 </div></footer>
 
 <div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
-<script src="i18n.js?v=20261222g"></script>
-<script src="app.js?v=20261222g"></script>
+<script src="i18n.js?v=20261222h"></script>
+<script src="app.js?v=20261222h"></script>
 </body>
 </html>
 
