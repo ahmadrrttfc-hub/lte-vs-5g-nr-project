@@ -1,0 +1,1309 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>try{if(localStorage.getItem("lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.setAttribute("data-lang","en");}}catch(e){}</script>
+</head><body>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مشروع 4G LTE مقابل 5G NR</title>
+<meta name="claude:search" content="موقع عربي تفاعلي يشرح مشروع تخرج يقارن أداء شبكات الجيل الرابع LTE والجيل الخامس NR باستخدام أداة المحاكاة Atoll في العاصمة الإدارية الجديدة. مقسم حسب فصول الكتاب الخمسة، مع صفحة للدكاترة المشرفين وصفحة للمهندسين المنفذين. يشبه موقع تقرير هندسي أو لوحة عرض مشروع تخرج اتصالات.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=20261222l">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="الصفحة الرئيسية">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="3" fill="var(--g5)"/><path d="M8.5 21.5a9.2 9.2 0 0 1 0-13M21.5 8.5a9.2 9.2 0 0 1 0 13" fill="none" stroke="var(--g5)" stroke-width="2.2" stroke-linecap="round"/><path d="M4.2 25.8a15.3 15.3 0 0 1 0-21.6M25.8 4.2a15.3 15.3 0 0 1 0 21.6" fill="none" stroke="var(--g4)" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>4G <span class="latin">vs</span> 5G · Atoll</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="#home" data-page="home">الرئيسية</a>
+      <a href="#minute" data-page="minute">في دقيقة</a>
+      <a href="#abstract" data-page="abstract">الملخص</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="#ch1" data-page="ch1">١ المقدمة</a>
+      <a href="#ch2" data-page="ch2">٢ الدراسات السابقة</a>
+      <a href="#ch3" data-page="ch3">٣ المنهجية</a>
+      <a href="#ch4" data-page="ch4">٤ النتائج</a>
+      <a href="#ch5" data-page="ch5">٥ الخلاصة</a>
+      <a href="#refs" data-page="refs">المراجع</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="#supervisors" data-page="supervisors">المشرفون</a>
+      <a href="#team" data-page="team">المنفذون</a>
+      <a href="#book" data-page="book">الكتاب</a>
+      <a href="#simulation" data-page="simulation">المحاكاة</a>
+    </nav>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English" title="Switch to English" lang="en">EN</button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن" title="تبديل الوضع"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2a7 7 0 0 0 0 14z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ HOME ============================ -->
+<section class="page" id="p-home" data-title="الرئيسية" hidden>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Graduation Project · 2026</div>
+        <h1>مقارنة أداء شبكات <span class="latin g4">4G LTE</span> و<span class="latin g5">5G NR</span> باستخدام أداة المحاكاة <span class="latin">Atoll</span></h1>
+        <p class="meta">قسم هندسة الإلكترونيات والاتصالات<br>المعهد العالي للهندسة ببلبيس</p>
+        <div class="cta">
+          <a class="btn" href="#abstract">اقرأ ملخص المشروع</a>
+          <a class="btn ghost" href="#ch4">اذهب مباشرة إلى النتائج</a>
+          <a class="btn sim-cta" href="#simulation">اذهب إلى محاكاة الإشارة</a>
+        </div>
+      </div>
+      <div>
+        <div class="cmp" id="cmpHome" style="--pos:50%">
+          <img src="img/f4-1.jpg" alt="خريطة تغطية RSRP لشبكة 4G في العاصمة الإدارية الجديدة" width="1289" height="530">
+          <img class="top" src="img/f4-2.jpg" alt="خريطة تغطية SS-RSRP لشبكة 5G في نفس المنطقة" width="1291" height="533">
+          <span class="tag l">4G LTE</span><span class="tag r">5G NR</span>
+          <div class="bar"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="اسحب للمقارنة بين خريطة 4G وخريطة 5G">
+        </div>
+        <p class="cmp-cap">اسحب الشريط لمقارنة خريطة التغطية في Atoll: يسار الشريط 4G، يمين الشريط 5G (الشكلان 4.1 و4.2 في الكتاب).</p>
+      </div>
+    </div>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><div class="k">احتمالية التغطية (Coverage Probability)</div><div class="v"><span class="a">93.2%</span><span class="arrow">←</span><span class="b">99.4%</span></div><div class="s">جدول 4.1 · عتبة −110 dBm</div></div>
+      <div class="stat" role="listitem"><div class="k">عدد المواقع (Sites)</div><div class="v"><span class="a">8</span><span class="arrow">←</span><span class="b">16</span></div><div class="s">جدولا 3.1 و3.2</div></div>
+      <div class="stat" role="listitem"><div class="k">هوائيات MIMO</div><div class="v"><span class="a">2×2</span><span class="arrow">←</span><span class="b">64T64R</span></div><div class="s">Massive MIMO مع Beamforming ثلاثي الأبعاد</div></div>
+      <div class="stat" role="listitem"><div class="k">سرعة التنزيل في موقع Baby Blue</div><div class="v"><span class="a">5.97</span><span class="arrow">←</span><span class="b">272</span></div><div class="s">Mbps · High Speed Internet · جدول 4.4</div></div>
+    </div>
+
+    <div class="block">
+      <h2>ما فكرة المشروع؟</h2>
+      <div class="prose">
+        <p>صممنا شبكتين للاتصالات المتنقلة داخل برنامج <span class="latin">Atoll</span> فوق نفس الخريطة ونفس ظروف المدينة: شبكة <span class="latin g4">4G LTE</span> على تردد 1800 MHz وشبكة <span class="latin g5">5G NR</span> على تردد 2600 MHz. المنطقة المختارة هي العاصمة الإدارية الجديدة في مصر. بعد ذلك شغّلنا محاكاة <span class="latin">Monte Carlo</span> وقارنّا مؤشرات الأداء: التغطية، جودة الإشارة <span class="latin">SINR</span>، السرعات، والسعة.</p>
+        <p>الخلاصة التي وصل إليها الكتاب أن التقنيتين تكملان بعضهما: 4G يعطي تغطية واسعة واتصالاً أساسياً، و5G يعطي سرعات وسعة أعلى بكثير، لكنه يحتاج إلى مواقع أكثر.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>الموقع مقسم حسب فصول الكتاب</h2>
+      <div class="chapters">
+        <a href="#abstract"><span class="n">Abstract</span><span class="t">الملخص<span class="d">نظرة سريعة على المشكلة والطريقة والنتيجة</span></span><span class="p">ii</span></a>
+        <a href="#ch1"><span class="n">Chapter 1</span><span class="t">المقدمة<span class="d">الخلفية، المشكلة، الأهداف، نظرة عامة على المنهجية</span></span><span class="p">p. 1–4</span></a>
+        <a href="#ch2"><span class="n">Chapter 2</span><span class="t">الدراسات السابقة<span class="d">أساسيات 4G و5G، الدراسات المقارنة، إمكانيات Atoll، الفجوة البحثية</span></span><span class="p">p. 5–41</span></a>
+        <a href="#ch3"><span class="n">Chapter 3</span><span class="t">المنهجية<span class="d">منطقة الدراسة، معاملات الشبكتين، خطوات المحاكاة سبع خطوات</span></span><span class="p">p. 42–49</span></a>
+        <a href="#ch4"><span class="n">Chapter 4</span><span class="t">النتائج والمناقشة<span class="d">التغطية، أداء الخدمات، اختبار ثلاث مناطق ضعيفة التغطية</span></span><span class="p">p. 50–54</span></a>
+        <a href="#ch5"><span class="n">Chapter 5</span><span class="t">الخلاصة والتوصيات<span class="d">النتائج الرئيسية، التوصيات، الأعمال المستقبلية</span></span><span class="p">p. 55–58</span></a>
+        <a href="#refs"><span class="n">References</span><span class="t">المراجع وقائمة المختصرات<span class="d">المصادر، ومعنى كل اختصار مستخدم في الكتاب</span></span><span class="p">p. 58–59</span></a>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>صفحتان خاصتان بفريق المشروع</h2>
+      <div class="audience">
+        <a href="#supervisors"><h3>الدكاترة المشرفون</h3><p>أسماء المشرفين وقيادة المعهد، وملخص المشروع في دقيقة، وخريطة الكتاب مع أرقام الصفحات، والفجوة البحثية التي يعالجها المشروع.</p></a>
+        <a href="#team"><h3>المهندسون المنفذون</h3><p>أعضاء فريق التنفيذ الأربعة عشر، ومسار التنفيذ خطوة بخطوة داخل Atoll، والافتراضات التي ضمنت عدالة المقارنة.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABSTRACT ============================ -->
+<section class="page" id="p-abstract" data-title="الملخص" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Abstract · page ii</div>
+      <h1>الملخص</h1>
+      <p class="lede">أربع فقرات تختصر المشروع كله: السياق، ثم التصميم، ثم النتائج، ثم التوصية.</p>
+    </div>
+    <div class="prose">
+      <h3 style="margin-bottom:8px">السياق</h3>
+      <p>انتقلت أنظمة الاتصالات المتنقلة من الجيل الرابع <span class="latin">Long Term Evolution (LTE)</span> إلى الجيل الخامس <span class="latin">New Radio (NR)</span>، وصاحب ذلك تحسن كبير في أداء الشبكات اللاسلكية. يعرض هذا المشروع تحليلاً مقارناً بين الشبكتين باستخدام أداة التخطيط والمحاكاة اللاسلكية <span class="latin">Atoll</span>.</p>
+      <h3 style="margin-bottom:8px">التصميم</h3>
+      <p>نُمذجت بيئة حضرية واقعية، وصُممت شبكتا LTE وNR تحت ظروف متشابهة لضمان عدالة المقارنة. قيّمنا مؤشرات الأداء <span class="latin">KPIs</span> التالية باستخدام محاكاة <span class="latin">Monte Carlo</span>: التغطية، وجودة الإشارة <span class="latin">SINR</span>، والسرعة <span class="latin">Throughput</span>، وزمن الاستجابة <span class="latin">Latency</span>، وسعة الشبكة.</p>
+      <h3 style="margin-bottom:8px">النتائج</h3>
+      <p>أظهرت النتائج أن 4G LTE يعطي تغطية أوسع لأنه يعمل على ترددات أقل، فهو مناسب للاتصال الأساسي. أما 5G NR فيتفوق بوضوح على 4G في السرعة والسعة وزمن الاستجابة، إذ يصل إلى معدلات بيانات بمدى الجيجابت ويخدم عدداً كبيراً من المستخدمين في وقت واحد. في المقابل يحتاج 5G إلى نشر محطات أكثر كثافة بسبب قيود انتشار الترددات الأعلى.</p>
+      <h3 style="margin-bottom:8px">التوصية</h3>
+      <p>تخلص الدراسة إلى أن 4G و5G متكاملتان وليستا متنافستين. وتوصي باستراتيجية نشر هجينة، خاصة بنمط <span class="latin">Non-Standalone (NSA)</span>، لتحسين التغطية والسعة معاً. وتؤكد أهمية أدوات المحاكاة الدقيقة مثل Atoll في تخطيط الشبكات الحديثة وتحسينها.</p>
+
+      <details class="callout" style="margin-top:28px">
+        <summary style="cursor:pointer;font-weight:600">النص الإنجليزي الأصلي للملخص</summary>
+        <div class="latin" style="margin-top:12px;font-size:15.5px;line-height:1.8">
+          <p>The evolution of mobile communication systems from fourth-generation (4G) Long Term Evolution (LTE) to fifth-generation (5G) New Radio (NR) has introduced significant improvements in wireless network performance. This project report presents a comparative analysis of 4G and 5G networks using the radio planning and simulation tool Atoll.</p>
+          <p>A realistic urban environment was modeled, and both LTE and 5G NR networks were designed under similar conditions to ensure a fair comparison. Key performance indicators (KPIs), including coverage, signal quality (SINR), throughput, latency, and network capacity, were evaluated using Monte Carlo simulations.</p>
+          <p>The results demonstrate that 4G LTE provides wider coverage due to its operation in lower frequency bands, making it suitable for baseline connectivity. In contrast, 5G NR significantly outperforms 4G in terms of throughput, capacity, and latency, achieving data rates in the gigabit range and supporting a large number of users simultaneously. However, 5G requires denser base station deployment due to higher frequency propagation limitations.</p>
+          <p>The study concludes that 4G and 5G technologies are complementary rather than competitive. A hybrid deployment strategy, particularly Non-Standalone (NSA) architecture, is recommended to optimize both coverage and capacity. The findings highlight the importance of accurate simulation tools such as Atoll in modern network planning and optimization.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 1 ============================ -->
+<section class="page" id="p-ch1" data-title="الفصل الأول: المقدمة" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Chapter 1 · pages 1–4</div>
+      <h1>الفصل الأول: المقدمة</h1>
+      <p class="lede">لماذا نقارن 4G بـ 5G؟ وما المشكلة التي نريد دراستها؟ وما الذي سنفعله بالضبط؟</p>
+    </div>
+    <div class="chapter">
+      <aside class="rail" data-rail></aside>
+      <div class="prose" data-content>
+
+        <div class="sec">
+          <h2 id="s1-1"><span class="no">1.1</span> الخلفية <span class="latin" style="font-weight:400;color:var(--ink-2);font-size:.7em">Background</span></h2>
+          <p>زاد الطلب العالمي على اتصال لاسلكي سريع وموثوق وبزمن استجابة منخفض، فتطورت شبكات الاتصالات المتنقلة بسرعة خلال العقدين الماضيين. بدأت القصة بالجيل الثاني <span class="latin">2G</span> للمكالمات الرقمية، ثم الجيل الثالث <span class="latin">3G</span> للإنترنت المتنقل، ثم جاء الجيل الرابع <span class="latin">4G LTE</span> فأتاح بث الفيديو عالي الدقة والإنترنت والوسائط المتعددة بسرعات لم تكن متاحة قبله.</p>
+          <p>واليوم يمر القطاع بتحول جديد مع نشر شبكات الجيل الخامس <span class="latin">5G NR</span>. الجيل الخامس ليس مجرد ترقية تدريجية، بل تغيير في بنية الشبكة، ويقوم على ثلاث فئات خدمة رئيسية:</p>
+          <div class="cards" style="margin-bottom:1em">
+            <div class="card"><div class="tag">eMBB</div><h3>نطاق عريض محسّن</h3><p>Enhanced Mobile Broadband: سرعات وسعة أعلى للمستخدم العادي.</p></div>
+            <div class="card"><div class="tag">URLLC</div><h3>موثوقية عالية وتأخير منخفض</h3><p>Ultra-Reliable Low-Latency Communication: للتطبيقات الحرجة مثل السيارات ذاتية القيادة.</p></div>
+            <div class="card"><div class="tag">mMTC</div><h3>اتصال الأجهزة الضخم</h3><p>Massive Machine-Type Communication: ملايين المستشعرات وأجهزة إنترنت الأشياء.</p></div>
+          </div>
+          <p>هذه القدرات تفتح حالات استخدام جديدة، مثل المركبات ذاتية القيادة، والأتمتة الصناعية، والواقع المعزز، والمدن الذكية، وإنترنت الأشياء <span class="latin">IoT</span>.</p>
+          <p>ولكي تُنشر هذه الشبكات بكفاءة وبتكلفة معقولة، صارت أدوات التخطيط والمحاكاة ضرورية. ومن أهمها برنامج <span class="latin">Atoll</span> من شركة <span class="latin">Forsk</span>، وهو منصة تجارية رائدة لتخطيط الترددات الراديوية <span class="latin">RF</span> للشبكات 2G و3G و4G LTE و5G NR. يتيح Atoll للمهندس نمذجة بيئة الانتشار، والتنبؤ بالتغطية والسعة، وتحليل التداخل، وضبط معاملات الشبكة قبل التركيب الفعلي.</p>
+        </div>
+
+        <div class="sec">
+          <h2 id="s1-2"><span class="no">1.2</span> بيان المشكلة <span class="latin" style="font-weight:400;color:var(--ink-2);font-size:.7em">Problem Statement</span></h2>
+
+          <h3 id="s1-2-1"><span class="no">1.2.1</span> حدود الجيل الرابع والفجوات التقنية</h3>
+          <ol class="list">
+            <li><b>السرعة وسعة الشبكة:</b> يتعثر 4G في الأماكن عالية الكثافة مثل الملاعب ووسط المدن، فتنخفض جودة الخدمة وتبطؤ السرعات. أما 5G فيوفر نطاقاً ترددياً أكبر ويخدم عدداً أكبر من المستخدمين بكفاءة أعلى.</li>
+            <li><b>زمن الاستجابة <span class="latin">Latency</span>:</b> يتراوح بين 50 و100 ميلي ثانية في 4G، وهذا غير كافٍ لتطبيقات المستقبل التي تحتاج استجابة فورية. يعالج 5G ذلك في حالات مثل السيارات ذاتية القيادة والجراحة عن بعد وألعاب السحابة.</li>
+            <li><b>إنترنت الأشياء <span class="latin">IoT</span>:</b> صُمم 4G أساساً للهواتف الذكية، بينما صُمم 5G لربط «كل شيء»: أجهزة المنزل الذكي ومستشعرات المصانع وآلاتها، وبأعداد ضخمة في وقت واحد.</li>
+            <li><b>استهلاك الطاقة وعمر البطارية:</b> يستهلك 4G طاقة أعلى نسبياً أثناء نقل البيانات الكثيفة، وصُمم 5G لرفع كفاءة الطاقة وتحسين عمر البطارية.</li>
+          </ol>
+
+          <h3 id="s1-2-2"><span class="no">1.2.2</span> تحديات الانتقال إلى 5G والاعتماد المستمر على 4G</h3>
+          <ol class="list">
+            <li><b>الاعتماد على بنية <span class="latin">NSA</span>:</b> معظم عمليات نشر 5G عالمياً تتبع نمط Non-Standalone. لا يعمل 5G هنا باستقلالية، فهو يحتاج شبكة النواة 4G لإدارة مستوى التحكم <span class="latin">Control Plane</span> (الإشارات وإدارة الاتصال)، بينما يتولى 5G مستوى المستخدم <span class="latin">User Plane</span> (البيانات عالية السرعة).</li>
+            <li><b>التغطية الشاملة واستمرارية الخدمة:</b> إشارات 5G أقصر مدى وأضعف اختراقاً للعوائق. يعمل 4G كشبكة أمان عبر التسليم السلس <span class="latin">Seamless Handover</span>، فيبقى الاتصال مستقراً داخل المباني أو في المناطق الريفية التي لم تصلها تغطية 5G بعد.</li>
+            <li><b>خدمة الصوت <span class="latin">VoLTE</span>:</b> شبكة 4G هي المضيف الأساسي لخدمة Voice over LTE. وإلى أن تنضج خدمة <span class="latin">VoNR</span>، وهي معيار الصوت في 5G، يظل 4G ضرورياً للمكالمات عالية الجودة.</li>
+            <li><b>التوسع الاقتصادي ودعم الأجهزة القديمة:</b> بقاء 4G يتيح للمشغلين إدارة الحركة بكفاءة. وبما أن مليارات الأجهزة القديمة (هواتف وحساسات IoT) لا تدعم 5G، فإيقاف 4G يعطل جزءاً كبيراً من سكان العالم.</li>
+            <li><b>كفاءة الطيف وموازنة الأحمال:</b> يستخدم المشغلون 4G لموازنة الأحمال <span class="latin">Load Balancing</span>. فبتحويل المهام العادية إلى طيف 4G يحتفظون بترددات 5G العالية للتطبيقات كثيفة النطاق، فيصير استخدام الطيف الراديوي أكفأ.</li>
+          </ol>
+        </div>
+
+        <div class="sec">
+          <h2 id="s1-3"><span class="no">1.3</span> الأهداف <span class="latin" style="font-weight:400;color:var(--ink-2);font-size:.7em">Objectives</span></h2>
+          <ul class="list">
+            <li>تصميم شبكتي 4G LTE و5G NR وضبطهما في Atoll بمعاملات حضرية واقعية.</li>
+            <li>تقييم ومقارنة مؤشرات الأداء الرئيسية <span class="latin">KPIs</span>: التغطية، وجودة الإشارة <span class="latin">SINR</span>، والسرعة، والسعة، والكفاءة الطيفية <span class="latin">Spectral Efficiency</span>.</li>
+            <li>قياس أثر تقنيات 5G المتقدمة، مثل <span class="latin">Massive MIMO</span> وتشكيل الحزمة <span class="latin">Beamforming</span> والنطاقات الأعرض، على أداء الشبكة.</li>
+          </ul>
+        </div>
+
+        <div class="sec">
+          <h2 id="s1-4"><span class="no">1.4</span> نظرة عامة على المنهجية <span class="latin" style="font-weight:400;color:var(--ink-2);font-size:.7em">Methodology Overview</span></h2>
+          <p>تعتمد الدراسة على Atoll كمنصة محاكاة رئيسية. جُهزت بيئة حضرية مشتركة للشبكتين بالإعدادات التالية، ثم استُخدمت محاكاة <span class="latin">Monte Carlo</span> لنمذجة حركة المستخدمين وتوزيعهم بصورة واقعية، واستُخرجت مؤشرات الأداء للمقارنة المنظمة.</p>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>المعامل</th><th class="h4g n">4G LTE</th><th class="h5g n">5G NR</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">التردد</th><td class="n v4">1800 MHz</td><td class="n v5">2600 MHz (sub-6 GHz)</td></tr>
+              <tr><th scope="row">عرض النطاق <span class="latin">BW</span></th><td class="n v4">15 MHz</td><td class="n v5">20 MHz</td></tr>
+              <tr><th scope="row">هوائيات MIMO</th><td class="n v4">2×2</td><td class="n v5">64×64 Massive MIMO</td></tr>
+            </tbody></table></div>
+        </div>
+
+        <div class="sec">
+          <h2 id="s1-5"><span class="no">1.5</span> هيكل التقرير <span class="latin" style="font-weight:400;color:var(--ink-2);font-size:.7em">Project Report Structure</span></h2>
+          <ul class="list">
+            <li><a href="#ch2">الفصل الثاني:</a> مراجعة الأدبيات حول تخطيط شبكات 4G و5G والدراسات التي استخدمت Atoll.</li>
+            <li><a href="#ch3">الفصل الثالث:</a> منهجية المحاكاة، ومعاملات تصميم الشبكة، ومقاييس الأداء.</li>
+            <li><a href="#ch4">الفصل الرابع:</a> عرض نتائج المحاكاة ومناقشتها.</li>
+            <li><a href="#ch5">الفصل الخامس:</a> الخلاصة والنتائج الرئيسية والتوصيات والأعمال المستقبلية.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 2 ============================ -->
+<section class="page" id="p-ch2" data-title="الفصل الثاني: الدراسات السابقة" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Chapter 2 · pages 5–41</div>
+      <h1>الفصل الثاني: مراجعة الأدبيات</h1>
+      <p class="lede">الأساس النظري للمشروع: كيف يعمل 4G، وكيف يعمل 5G، وماذا قالت الدراسات التي قارنت بينهما بواسطة Atoll.</p>
+    </div>
+    <div class="chapter">
+      <aside class="rail" data-rail></aside>
+      <div class="prose" data-content>
+
+        <!-- 2.1 -->
+        <div class="sec">
+          <h2 id="s2-1"><span class="no">2.1</span> مقدمة الفصل</h2>
+          <p>تحسن أداء الشبكات اللاسلكية كثيراً بالانتقال من 4G إلى 5G في معدلات البيانات وزمن الاستجابة والسعة والموثوقية. ولتقييم هذه الشبكات قبل نشرها صارت أدوات التخطيط والمحاكاة أساسية، ويُستخدم Atoll على نطاق واسع لتصميم شبكات LTE وNR. يراجع هذا الفصل الدراسات السابقة التي استخدمته، وطرقها ونتائجها وفجواتها.</p>
+          <p>يقوم 4G على تقنية <span class="latin">OFDMA</span> التي تقسم الطيف إلى قنوات فرعية لنقل البيانات بكفاءة، وعلى <span class="latin">MIMO</span> التي تستخدم هوائيات متعددة لتحسين الاتصال والسرعة، وعلى بنية <span class="latin">All-IP</span> الكاملة التي تنقل الصوت والفيديو والبيانات عبر منصة واحدة. أما 5G فيعتمد على ترددات أعلى وتقنيات مثل <span class="latin">Beamforming</span> و<span class="latin">Massive MIMO</span>، فينخفض زمن الاستجابة إلى أقل من 1 ميلي ثانية ويصبح ممكناً دعم عدد هائل من الأجهزة المتصلة، وهو مثالي لإنترنت الأشياء والقيادة الذاتية والرعاية الصحية عن بعد.</p>
+
+          <h3 id="s2-1-1"><span class="no">2.1.1</span> كيف تعمل تقنية 5G؟</h3>
+          <div class="cards">
+            <div class="card"><h3>ترددات أعلى وطيف أوسع</h3><p>تستخدم 5G موجات المليمتر <span class="latin">mmWave</span> فتنقل البيانات بسرعات تصل إلى جيجابت في الثانية.</p></div>
+            <div class="card"><h3>الخلايا الصغيرة <span class="latin">Small Cells</span></h3><p>بدل الاعتماد على أبراج كبيرة فقط، تُركب هوائيات صغيرة على أعمدة الإنارة وأسطح المباني فتقل المسافة بين الجهاز ومحطة القاعدة.</p></div>
+            <div class="card"><h3><span class="latin">Massive MIMO</span></h3><p>عشرات أو مئات الهوائيات في محطة القاعدة ترسل وتستقبل في وقت واحد، فترتفع السعة والكفاءة.</p></div>
+            <div class="card"><h3><span class="latin">Beamforming</span></h3><p>توجيه الإشارة نحو جهاز المستخدم بدل بثها في كل الاتجاهات، فتتحسن الجودة ويقل التداخل.</p></div>
+            <div class="card"><h3><span class="latin">Network Slicing</span></h3><p>إنشاء «شرائح» افتراضية على نفس البنية المادية. شريحة للبث عالي السرعة وأخرى بزمن استجابة منخفض جداً للمركبات ذاتية القيادة.</p></div>
+          </div>
+          <h3 id="s2-1-2"><span class="no">2.1.2</span> فوائد نموذج 5G التشغيلي</h3>
+          <ul class="list">
+            <li><b>سرعة فائقة:</b> تنزيل ملفات ضخمة في ثوانٍ.</li>
+            <li><b>زمن استجابة منخفض جداً:</b> استجابة فورية للتطبيقات الحرجة مثل الجراحة عن بعد.</li>
+            <li><b>سعة اتصال ضخمة:</b> عدد أكبر بكثير من أجهزة IoT في نفس المنطقة.</li>
+          </ul>
+        </div>
+
+        <!-- 2.2 -->
+        <div class="sec">
+          <h2 id="s2-2"><span class="no">2.2</span> نظرة عامة على تخطيط شبكات 4G LTE</h2>
+          <p>صُمم الجيل الرابع المبني على LTE لتقديم بيانات عالية السرعة بكفاءة طيفية أفضل وتأخير أقل من 3G. يعمل LTE عادة بعرض نطاق يصل إلى 20 MHz، ويدعم معدلات ذروة تتجاوز 100 Mbps في الظروف المثالية. وأظهرت دراسات Atoll لشبكات LTE أن نماذج الانتشار الدقيقة مع محاكاة Monte Carlo تتنبأ بالأداء الفعلي جيداً. وتؤكد هذه الدراسات أن LTE يعطي تغطية موثوقة في المناطق الحضرية وشبه الحضرية، لكن أداءه يتراجع في السيناريوهات عالية الكثافة بسبب محدودية الطيف والتداخل.</p>
+
+          <h3 id="s2-2-1"><span class="no">2.2.1</span> التقنيات الممكّنة لـ LTE</h3>
+          <figure class="fig small"><button type="button" data-zoom="img/f2-1.jpg"><img src="img/f2-1.jpg" alt="خمس تقنيات تمكّن LTE: OFDM وSC-FDMA وFDE وCDS وMIMO" loading="lazy"></button><figcaption><span class="no">Figure 2.1</span> LTE Enabling Technologies</figcaption></figure>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>التقنية</th><th>أين تُستخدم</th><th>وظيفتها</th><th>فائدتها</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="latin">OFDM</span></th><td>الإرسال في الاتجاه الهابط <span class="latin">DL</span></td><td>تقسم القناة العريضة إلى حاملات فرعية متعامدة متوازية</td><td>تلغي التداخل بين الرموز <span class="latin">ISI</span> وتخفف التخامد الانتقائي بالتردد</td></tr>
+              <tr><th scope="row"><span class="latin">SC-FDMA</span></th><td>الإرسال في الاتجاه الصاعد <span class="latin">UL</span></td><td>تجمع بنية OFDM متعددة الحاملات مع معالجة بحامل واحد</td><td>تخفض نسبة الذروة إلى المتوسط <span class="latin">PAPR</span>، فتقل طاقة الهاتف وتتسع تغطية حافة الخلية</td></tr>
+              <tr><th scope="row"><span class="latin">FDE</span></th><td>معالجة جهة المستقبل</td><td>تصحح تشوهات تعدد المسارات في مجال التردد</td><td>تعقيد حسابي أقل من معادلات مجال الزمن التقليدية</td></tr>
+              <tr><th scope="row"><span class="latin">CDS</span></th><td>إدارة موارد الراديو <span class="latin">RRM</span></td><td>توزع الحاملات الفرعية والفتحات الزمنية حسب تغذية <span class="latin">CQI</span> اللحظية</td><td>تعظّم إنتاجية الخلية الكلية والكفاءة الطيفية</td></tr>
+              <tr><th scope="row"><span class="latin">MIMO</span></th><td>تعدد الإرسال المكاني والتنوع</td><td>هوائيات متعددة عند المرسل والمستقبل</td><td>زيادة خطية في السرعة وموثوقية الوصلة دون طيف إضافي</td></tr>
+            </tbody></table></div>
+
+          <h3 id="s2-2-2"><span class="no">2.2.2</span> بنية شبكة LTE</h3>
+          <p>بنية LTE مبسطة وأكفأ من الأنظمة السابقة، وتتكون من جزأين: شبكة الوصول <span class="latin">E-UTRAN</span> التي فيها المحطة <span class="latin">eNodeB</span>، وشبكة النواة <span class="latin">EPC</span>.</p>
+          <figure class="fig"><button type="button" data-zoom="img/f2-2.jpg"><img src="img/f2-2.jpg" alt="بنية شبكة LTE: eNodeB وMME وS-GW وP-GW وHSS" loading="lazy"></button><figcaption><span class="no">Figure 2.2</span> LTE Network Architecture</figcaption></figure>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>العنصر</th><th>يحل محل في 2G/3G</th><th>دوره الأساسي</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="latin">eNodeB</span></th><td class="latin">BTS/NodeB + BSC/RNC</td><td>يدير موارد الراديو مباشرة، ويتولى التشفير، وهو نقطة الاتصال الوحيدة للجهاز <span class="latin">UE</span>. دمج دور المحطة والمتحكم في كيان ذكي واحد.</td></tr>
+              <tr><th scope="row"><span class="latin">MME</span></th><td class="latin">VLR</td><td>عقل مستوى التحكم: كل رسائل الإشارات والتحكم، وتتبع موقع الجهاز، وإدارة التنقل والتسليم داخل الشبكة.</td></tr>
+              <tr><th scope="row"><span class="latin">S-GW</span></th><td class="latin">MSC + SGSN</td><td>يدير حركة بيانات المستخدم (الحزم)، ويعمل كمرساة لمستوى المستخدم بين eNodeB وP-GW.</td></tr>
+              <tr><th scope="row"><span class="latin">P-GW</span></th><td class="latin">GMSC + GGSN</td><td>نقطة الدخول والخروج إلى الشبكات الخارجية مثل الإنترنت، ويخصص عناوين IP ويطبق السياسات.</td></tr>
+              <tr><th scope="row"><span class="latin">HSS</span></th><td class="latin">HLR + AUC</td><td>قاعدة البيانات الرئيسية: بيانات المشتركين الدائمة وملفاتهم، والأمن والمصادقة.</td></tr>
+            </tbody></table></div>
+
+          <h3 id="s2-2-3"><span class="no">2.2.3</span> أنواع مواقع الشبكة الخلوية</h3>
+          <p>تُصنف المواقع حسب مساحة التغطية والسعة وبيئة النشر إلى ثلاث فئات رئيسية.</p>
+          <figure class="fig"><button type="button" data-zoom="img/f2-3.jpg"><img src="img/f2-3.jpg" alt="تصنيف أنواع المواقع: Pico وMicro/Macro وRepeater" loading="lazy"></button><figcaption><span class="no">Figure 2.3</span> Network Site Types</figcaption></figure>
+          <ul class="list">
+            <li><b><span class="latin">Pico Sites</span>:</b> محطات صغيرة منخفضة القدرة لتغطية وسعة موضعية. داخلية في المكاتب والمولات، أو خارجية ضمن أثاث الشوارع.</li>
+            <li><b><span class="latin">Macro Sites</span> (أكبر تغطية وسعة):</b> <span class="latin">Green Field</span> على أرض مفتوحة بأبراج شبكية أو أعمدة أحادية <span class="latin">Monopole</span>، و<span class="latin">COW</span> (Cell On Wheels) وهي محطات متنقلة للاحتياج المؤقت في الفعاليات والطوارئ.</li>
+            <li><b><span class="latin">Micro Sites</span> (تغطية متوسطة داخل العمران):</b> <span class="latin">Roof Top</span> على أسطح المباني باستخدام هياكل قصيرة <span class="latin">Stup Towers</span> أو أعمدة.</li>
+            <li><b><span class="latin">Repeater Sites</span>:</b> ليست محطات كاملة، بل تلتقط الإشارة وتضخمها وتعيد بثها لتوسيع التغطية وإزالة المناطق الميتة، خارجياً في التضاريس الصعبة أو داخلياً لتقوية الإشارة داخل المباني.</li>
+          </ul>
+
+          <h3 id="s2-2-4"><span class="no">2.2.4</span> ميزات أداء 4G LTE</h3>
+          <div class="cards">
+            <div class="card"><div class="tag">DL / UL</div><h3>معدلات بيانات عالية</h3><p>حتى 100 Mbps هابطاً وحتى 50 Mbps صاعداً، حسب عرض النطاق والتضمين وإعداد MIMO.</p></div>
+            <div class="card"><h3>زمن استجابة منخفض</h3><p>يمكّن مؤتمرات الفيديو والألعاب الإلكترونية والصوت عبر IP <span class="latin">VoIP</span>.</p></div>
+            <div class="card"><h3>كفاءة طيفية</h3><p>أعلى من 3G بفضل التضمين وتقنيات الوصول المتعدد المتقدمة، فيتشارك مستخدمون أكثر نفس النطاق.</p></div>
+            <div class="card"><div class="tag">1.4 – 20 MHz</div><h3>قابلية التوسع</h3><p>تخصيص مرن لعرض النطاق يناسب سيناريوهات النشر وتوفر الطيف.</p></div>
+            <div class="card"><div class="tag">QoS</div><h3>جودة الخدمة</h3><p>تصنيف الحركة إلى مستويات أولوية، فتحصل الخدمات الحرجة كالصوت والفيديو على أولوية أعلى.</p></div>
+          </div>
+
+          <h3 id="s2-2-5"><span class="no">2.2.5</span> حزمة بروتوكولات LTE</h3>
+          <p>تنقسم إلى مستويين. <b>مستوى المستخدم</b> مسؤول عن نقل البيانات ويضم الطبقات <span class="latin">PDCP</span> و<span class="latin">RLC</span> و<span class="latin">MAC</span> و<span class="latin">PHY</span>. <b>مستوى التحكم</b> يتولى الإشارات وإعداد الاتصال والمصادقة وإدارة التنقل، ويضيف طبقتي <span class="latin">NAS</span> و<span class="latin">RRC</span> فوق نفس الطبقات.</p>
+          <div class="figs-2">
+            <figure class="fig small"><button type="button" data-zoom="img/f2-4.jpg"><img src="img/f2-4.jpg" alt="حزمة بروتوكولات مستوى المستخدم بين UE وeNB" loading="lazy"></button><figcaption><span class="no">Figure 2.4</span> User Plane Protocol Stack</figcaption></figure>
+            <figure class="fig small"><button type="button" data-zoom="img/f2-5.jpg"><img src="img/f2-5.jpg" alt="حزمة بروتوكولات مستوى التحكم بين UE وeNB وMME" loading="lazy"></button><figcaption><span class="no">Figure 2.5</span> Control Plane Protocol Stack</figcaption></figure>
+          </div>
+
+          <h3 id="s2-2-6"><span class="no">2.2.6</span> مزايا LTE على الأجيال السابقة</h3>
+          <p>مقارنة بـ 3G: معدلات بيانات أعلى، وتأخير أقل، وتجربة مستخدم أفضل، ودعم أفضل للوسائط المتعددة، وبنية شبكة مبسطة، وتكلفة تشغيل أقل على المشغلين.</p>
+          <h3 id="s2-2-7"><span class="no">2.2.7</span> التحديات والقيود</h3>
+          <p>تكلفة النشر المرتفعة، ومحدودية الطيف المتاح، والتداخل في الشبكات الكثيفة.</p>
+          <h3 id="s2-2-8"><span class="no">2.2.8</span> الخلاصة</h3>
+          <p>يمثل 4G LTE تقدماً كبيراً في الاتصالات المتنقلة: شبكة سريعة وبتأخير منخفض وقائمة بالكامل على IP، وتدعم التطبيقات الحديثة. وهو أساس قوي للتطورات التالية، ومنها LTE-Advanced و5G.</p>
+        </div>
+
+        <!-- 2.3 -->
+        <div class="sec">
+          <h2 id="s2-3"><span class="no">2.3</span> نظرة عامة على تخطيط شبكات 5G</h2>
+          <p>تتطور الاتصالات اللاسلكية عبر الأجيال. والجيل الخامس يتجاوز ربط الأجهزة المحمولة بعضها ببعض إلى ربط الأشياء أيضاً، وهنا يصبح إنترنت الأشياء واقعاً. ولن يتحمل 4G العدد الضخم من الاتصالات المتوقعة، إذ يُتوقع أن يتجاوز عدد الأجهزة المتصلة عشرين مليار جهاز. أبرز سمات 5G: نطاق عريض ضخم، وزمن استجابة منخفض جداً، وتقطيع الشبكة <span class="latin">Network Slicing</span>، وعمر بطارية أفضل، وكفاءة طيفية محسنة.</p>
+
+          <h3 id="s2-3-1"><span class="no">2.3.1</span> لماذا 5G؟ مشاكل 4G LTE</h3>
+          <ul class="list">
+            <li><b>مشاكل التغطية:</b> قد تكون التغطية ضعيفة في بعض الأماكن بسبب المسافة عن البرج أو العوائق كالمباني والتضاريس أو تداخل الإشارات.</li>
+            <li><b>ازدحام الشبكة:</b> مع ازدياد بث الفيديو وتنزيل الملفات الكبيرة تتباطأ السرعات وقد تنقطع الاتصالات.</li>
+            <li><b>استنزاف البطارية:</b> السرعات الأعلى تحتاج معالجة أكبر ونشاطاً شبكياً أكثر تكراراً.</li>
+            <li><b>المخاطر الأمنية:</b> مثل أي شبكة متنقلة، قد تتعرض لاختراق وتصيّد وبرمجيات خبيثة، خاصة عبر نقاط Wi-Fi العامة غير المؤمنة.</li>
+          </ul>
+
+          <h3 id="s2-3-2"><span class="no">2.3.2</span> حالات استخدام 5G NR</h3>
+          <figure class="fig small"><button type="button" data-zoom="img/f2-6.jpg"><img src="img/f2-6.jpg" alt="مثلث حالات استخدام 5G: eMBB وmMTC وURLLC" loading="lazy"></button><figcaption><span class="no">Figure 2.6</span> 5G NR Use Cases</figcaption></figure>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>العائلة</th><th>الفكرة</th><th>أمثلة</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="latin">eMBB</span></th><td>سرعات تنزيل ورفع أعلى، تأخير أقل، تغطية وسعة أفضل، وكثافة أجهزة أعلى دون ازدحام.</td><td>الواقع الافتراضي والمعزز، وبث 4K</td></tr>
+              <tr><th scope="row"><span class="latin">mMTC</span></th><td>اتصال آلة بآلة <span class="latin">M2M</span> بأعداد كبيرة تُرسل بيانات صغيرة متكررة. تحدياتها: دعم أعداد ضخمة، وإدارة التداخل والازدحام، وطاقة منخفضة وعمر بطارية طويل.</td><td>المدن الذكية، والأتمتة الصناعية، والمركبات المتصلة، والمراقبة عن بعد</td></tr>
+              <tr><th scope="row"><span class="latin">URLLC</span></th><td>اتصال شديد الموثوقية وبتأخير منخفض وتوافر عالٍ، بواسطة Network Slicing والحوسبة الطرفية <span class="latin">Edge Computing</span> وخوارزميات تصحيح أخطاء متقدمة.</td><td>الأتمتة الصناعية، والمركبات ذاتية القيادة، وخدمات السلامة العامة الحرجة</td></tr>
+            </tbody></table></div>
+
+          <h3 id="s2-3-3"><span class="no">2.3.3</span> إصدارات 5G NR</h3>
+          <p>تصدر مواصفات 5G عن مشروع الشراكة للجيل الثالث <span class="latin">3GPP</span> على شكل إصدارات <span class="latin">Release</span>:</p>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>الإصدار</th><th>التاريخ</th><th>التركيز</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="latin">R15</span></th><td class="num">2018</td><td>أول مواصفة 5G. تركز على eMBB وتحدد الترددات الأعلى والنطاقات الأعرض.</td></tr>
+              <tr><th scope="row"><span class="latin">R16</span></th><td class="num">July 2020</td><td>«سيناريوهات كاملة»: تحسين mMTC وURLLC، ودعم اتصالات المركبات مع كل شيء <span class="latin">V2X</span>.</td></tr>
+              <tr><th scope="row"><span class="latin">R17</span></th><td class="num">June 2022</td><td>متوافق مع LTE وNR وما قبله. أبرز ميزاته Network Slicing والوصول والنقل المتكامل <span class="latin">IAB</span> ودعم أفضل للأتمتة الصناعية وكفاءة وأمن أعلى.</td></tr>
+              <tr><th scope="row"><span class="latin">R18</span></th><td>—</td><td>يبني على R17: تحسين eMBB وURLLC وmMTC، مع أتمتة الشبكة وذكائها بالذكاء الاصطناعي والتعلم الآلي.</td></tr>
+              <tr><th scope="row"><span class="latin">R19</span></th><td>قيد التطوير وقت كتابة الفصل</td><td>أتمتة صناعية أكثر، وتحديد مواقع متقدم داخل المباني، ودعم أفضل للطيف غير المرخص، وأمن وخصوصية أعلى.</td></tr>
+            </tbody></table></div>
+          <div class="figs-2">
+            <figure class="fig small"><button type="button" data-zoom="img/f2-7.jpg"><img src="img/f2-7.jpg" alt="مخطط متطلبات Release 15" loading="lazy"></button><figcaption><span class="no">Figure 2.7</span> Release 15</figcaption></figure>
+            <figure class="fig small"><button type="button" data-zoom="img/f2-8.jpg"><img src="img/f2-8.jpg" alt="مخطط متطلبات Release 16" loading="lazy"></button><figcaption><span class="no">Figure 2.8</span> Release 16</figcaption></figure>
+          </div>
+
+          <h3 id="s2-3-4"><span class="no">2.3.4</span> متطلبات 5G</h3>
+          <div class="cards">
+            <div class="card"><div class="tag">Peak data rate</div><h3 class="mono" style="font-weight:500">20 / 10 Gbps</h3><p>ذروة معدل البيانات: 20 Gbps هابطاً و10 Gbps صاعداً.</p></div>
+            <div class="card"><div class="tag">Connection density</div><h3 class="mono" style="font-weight:500">1,000,000 / km²</h3><p>مليون جهاز متصل في الكيلومتر المربع، مقابل بضعة آلاف في الأجيال السابقة.</p></div>
+            <div class="card"><div class="tag">Peak spectral efficiency</div><h3 class="mono" style="font-weight:500">30 / 15 bps/Hz</h3><p>كفاءة طيفية قصوى: 30 هابطاً و15 صاعداً.</p></div>
+            <div class="card"><div class="tag">Bandwidth</div><h3 class="mono" style="font-weight:500">≤ 400 MHz</h3><p>من بضعة ميغاهرتز إلى مئات الميغاهرتز لكل حامل.</p></div>
+            <div class="card"><div class="tag">Control plane latency</div><h3 class="mono" style="font-weight:500">10 ms</h3><p>هدف 3GPP لزمن إنشاء الاتصال (حد ITU الأدنى في جدول 2.1 هو 20 ms).</p></div>
+            <div class="card"><div class="tag">User plane latency</div><h3 class="mono" style="font-weight:500">0.5 ms / 4 ms</h3><p>0.5 ms لكل اتجاه في URLLC، و4 ms لكل اتجاه في eMBB.</p></div>
+            <div class="card"><div class="tag">Mobility</div><h3 class="mono" style="font-weight:500">500 km/h</h3><p>دعم القطارات والسيارات السريعة، مقابل 100–200 km/h في الأجيال السابقة.</p></div>
+            <div class="card"><div class="tag">Reliability</div><h3 class="mono" style="font-weight:500">99.999%</h3><p>نجاح بنسبة 99.999% في نقل الحزمة خلال 1 ms، بالتكرار والتنوع وتصحيح الأخطاء.</p></div>
+          </div>
+
+          <h3 id="s2-3-5"><span class="no">2.3.5</span> خيارات 5G NR: <span class="latin">SA</span> مقابل <span class="latin">NSA</span></h3>
+          <figure class="fig"><button type="button" data-zoom="img/f2-9.jpg"><img src="img/f2-9.jpg" alt="مقارنة بنية 5G المستقلة وغير المستقلة" loading="lazy"></button><figcaption><span class="no">Figure 2.9</span> 5G Standalone vs Non-Standalone</figcaption></figure>
+          <div class="cards">
+            <div class="card" style="border-top:3px solid var(--g5)"><div class="tag">Standalone (SA)</div><h3>مستقلة</h3><p>لا تعتمد على نواة LTE <span class="latin">EPC</span>. تقرن راديو 5G بنواة 5G سحابية الأصل مبنية على <span class="latin">SBA</span> تحاكي وظائف الشبكة بالكامل، فتوفر كل ميزات 5G للمؤسسات، مثل أتمتة المصانع وتشغيل المركبات ذاتية القيادة.</p></div>
+            <div class="card" style="border-top:3px solid var(--g4)"><div class="tag">Non-Standalone (NSA)</div><h3>غير مستقلة</h3><p>الإطلاقات الأولى: شبكة وصول 5G مع نواة LTE <span class="latin">EPC</span>. يظل 5G معتمداً على نواة 4G للتحكم والإشارات وتستمر شبكة 4G RAN في العمل. تتيح للمشغلين سرعات أعلى وعرضاً أفضل لـ eMBB دون إعادة بناء النواة ودون إجبار العملاء على أجهزة جديدة، فهي منصة انتقالية.</p></div>
+          </div>
+
+          <h3 id="s2-3-6"><span class="no">2.3.6</span> بنية 5G</h3>
+          <p>تُصوَّر نواة 5G كبنية واحدة بنكهتين: <b>مرجع نقطة إلى نقطة</b> <span class="latin">Point-to-Point</span> يشبه الأجيال السابقة بواجهات منفصلة بين العقد وبروتوكولات مختلفة، وهو مغلق وغير قابل للبرمجة. و<b>البنية القائمة على الخدمات</b> <span class="latin">SBA</span> التي يتجه إليها المشغلون طلباً للمرونة التشغيلية وقابلية البرمجة في السحابة.</p>
+          <figure class="fig"><button type="button" data-zoom="img/f2-10.jpg"><img src="img/f2-10.jpg" alt="بنية مرجعية نقطة إلى نقطة لنواة 5G" loading="lazy"></button><figcaption><span class="no">Figure 2.10</span> A point-to-point reference Architecture</figcaption></figure>
+          <p>تأتي البنية السحابية الأصلية <span class="latin">Cloud Native</span> حلاً لمشاكل كثيرة. ليست مجرد نقل الحمل إلى السحابة، بل تطبيقات مصممة للسحابة بأسلوب الخدمات المصغرة <span class="latin">Microservices</span>: كل خدمة مستقلة تُبنى وتُنشر وتُحدَّث منفردة باستخدام الحاويات <span class="latin">Docker</span>، وتعرض قدراتها لغيرها عبر واجهات API. وتصبح خدمات الأتمتة، مثل التوسع التلقائي والإصلاح التلقائي والضبط التلقائي، جزءاً أصيلاً من البنية. وبفضل <span class="latin">CI/CD</span> وبدء الحاويات السريع تصير الترقيات شبه بلا توقف.</p>
+          <figure class="fig"><button type="button" data-zoom="img/f2-11.jpg"><img src="img/f2-11.jpg" alt="البنية القائمة على الخدمات لنواة 5G" loading="lazy"></button><figcaption><span class="no">Figure 2.11</span> Service based Architecture</figcaption></figure>
+          <p>قررت 3GPP اعتماد SBA لـ 5G: ترتبط كل وظائف مستوى التحكم بناقل رسائل وتعرض وظائفها عبر واجهات قائمة على الخدمات. يستمر مستوى المستخدم في استخدام <span class="latin">GTPv1</span> بتعديلات، بينما تحل <span class="latin">HTTP/2</span> محل بروتوكولات تحكم 4G مثل <span class="latin">GTPv2</span> و<span class="latin">Diameter</span>. وتعرض كل وظيفة واجهات <span class="latin">REST</span> بنموذج الطلب والاستجابة والاشتراك والإشعار.</p>
+
+          <h3 id="s2-3-7"><span class="no">2.3.7</span> واجهة الهواء <span class="latin" style="font-weight:400;color:var(--ink-2);font-size:.75em">Air Interface</span></h3>
+          <p>أصدر قطاع الاتصالات الراديوية في الاتحاد الدولي للاتصالات <span class="latin">ITU-R</span> سلسلة متطلبات <span class="latin">IMT-2020</span> لشبكات 5G. يلخص الجدول التالي الحد الأدنى للأداء الفني.</p>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.1</span>Minimum Technical Performance Requirements for IMT-2020</caption>
+            <thead><tr><th>المعامل</th><th>الحد الأدنى المطلوب</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Peak data rate</th><td class="n">DL: 20 Gbps · UL: 10 Gbps</td></tr>
+              <tr><th scope="row">Peak spectral efficiency</th><td class="n">DL: 30 bit/s/Hz · UL: 15 bit/s/Hz</td></tr>
+              <tr><th scope="row">User-experienced data rate</th><td class="n">DL: 100 Mbps · UL: 50 Mbps</td></tr>
+              <tr><th scope="row">Area traffic capacity</th><td class="n">10 Mbps/m² (indoor hotspot, eMBB)</td></tr>
+              <tr><th scope="row">User plane latency</th><td class="n">4 ms (eMBB) · 1 ms (URLLC)</td></tr>
+              <tr><th scope="row">Control plane latency</th><td class="n">20 ms</td></tr>
+              <tr><th scope="row">Connection density</th><td class="n">1,000,000 devices / km²</td></tr>
+              <tr><th scope="row">Energy efficiency</th><td>نقل بيانات فعال عند الحمل، واستهلاك منخفض عند عدم وجود بيانات، ونسبة نوم عالية ومدة نوم طويلة</td></tr>
+              <tr><th scope="row">Reliability</th><td class="n">1−10⁻⁵ success probability, 32-byte L2 PDU within 1 ms (URLLC, Urban Macro)</td></tr>
+              <tr><th scope="row">Mobility</th><td class="n">1.5 bit/s/Hz @ 10 km/h indoor · 1.12 @ 30 km/h dense urban · 0.8 @ 120 km/h rural · 0.45 @ 500 km/h rural</td></tr>
+              <tr><th scope="row">Mobility interruption time</th><td class="n">0 ms</td></tr>
+              <tr><th scope="row">Bandwidth</th><td class="n">At least 100 MHz, up to 1 GHz in higher bands; scalable</td></tr>
+            </tbody></table></div>
+          <p>تُنشر <span class="latin">NR</span> في نطاقات ترددية عرّفتها 3GPP في الإصدار 15، وقُسمت إلى مجالين لاختلاف متطلبات الراديو: <b><span class="latin">FR1</span></b> وتضم كل النطاقات تحت 6 GHz، و<b><span class="latin">FR2</span></b> وتضم النطاقات بين 24.25 و52.6 GHz.</p>
+
+          <h3 id="s2-3-8"><span class="no">2.3.8</span> الميزات الرئيسية لـ NR</h3>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.2</span>5G main features</caption>
+            <thead><tr><th>المعامل</th><th class="n">FR1 (450 MHz – 7.125 GHz)</th><th class="n">FR2 (24.25 – 52.6 GHz)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Carrier aggregation</th><td class="n" colspan="2">Up to 16 carriers (aggregated bandwidth up to 1 GHz)</td></tr>
+              <tr><th scope="row">Bandwidth per carrier</th><td class="n">5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 90, 100 MHz</td><td class="n">50, 100, 200, 400 MHz</td></tr>
+              <tr><th scope="row">Subcarrier spacing</th><td class="n">15, 30, 60 kHz</td><td class="n">60, 120, 240 kHz</td></tr>
+              <tr><th scope="row">Max. number of subcarriers</th><td class="n" colspan="2">3300 (FFT 4096 mandatory)</td></tr>
+              <tr><th scope="row">Modulation types</th><td class="n" colspan="2">QPSK, 16QAM, 64QAM, 256QAM (uplink also supports π/2-BPSK, DFT-s-OFDM only)</td></tr>
+              <tr><th scope="row">Radio frame length</th><td class="n" colspan="2">10 ms</td></tr>
+              <tr><th scope="row">Subframe duration</th><td class="n" colspan="2">1 ms</td></tr>
+              <tr><th scope="row">MIMO scheme</th><td class="n" colspan="2">Massive MIMO</td></tr>
+              <tr><th scope="row">Duplex mode</th><td class="n">TDD, FDD</td><td class="n">TDD</td></tr>
+              <tr><th scope="row">Access scheme</th><td class="n" colspan="2">Downlink: OFDMA · Uplink: OFDMA or SC-FDMA</td></tr>
+            </tbody></table></div>
+
+          <h3 id="s2-3-9"><span class="no">2.3.9</span> الخلايا الصغيرة</h3>
+          <p>الخلايا الصغيرة محطات وصول راديوية منخفضة القدرة. هي وسيلة اقتصادية لتوسيع تغطية 5G وسد فجواتها، وتبث النطاق العالي الذي يعطي أسرع السرعات على أقصر مدى، وتساعد على إعادة بث الإشارة لتحسين أدائها.</p>
+          <figure class="fig"><button type="button" data-zoom="img/f2-12.jpg"><img src="img/f2-12.jpg" alt="خلايا 5G الصغيرة في بيئة حضرية" loading="lazy"></button><figcaption><span class="no">Figure 2.12</span> 5G Small Cells</figcaption></figure>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>النوع</th><th>التغطية والقدرة</th><th>الوصلة الخلفية <span class="latin">Backhaul</span></th><th>الاستخدام</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="latin">Femtocell</span></th><td>الأقل تغطية وقدرة وسعة</td><td>ألياف أو سلكية</td><td>الأقل تكلفة، تشبه راوتر Wi-Fi، لمناطق داخل المكاتب</td></tr>
+              <tr><th scope="row"><span class="latin">Picocell</span></th><td>أكثر من Femtocell وأقل من Microcell</td><td>ألياف أو سلكية</td><td>مساحات داخلية كبيرة، أو داخلياً وخارجياً، أو جسر لاسلكي خارجي بين مبنيين</td></tr>
+              <tr><th scope="row"><span class="latin">Microcell</span></th><td>الأكثر تغطية وقدرة وسعة بين الخلايا الصغيرة</td><td>سلكية أو ألياف أو ميكروويف</td><td>أعلى تكلفة، مثالية للبيئات الخارجية: الملاعب والأماكن المفتوحة والحرم الجامعي. إذا انقطع اتصال بين خليتين تجد خلية مجاورة لإعادة التوجيه.</td></tr>
+            </tbody></table></div>
+
+          <h3 id="s2-3-10"><span class="no">2.3.10</span> مخططات الازدواج <span class="latin" style="font-weight:400;color:var(--ink-2);font-size:.75em">Duplex Schemes</span></h3>
+          <p>يدعم 5G NR نمطي <span class="latin">FDD</span> للترددات الأدنى و<span class="latin">TDD</span> للترددات الأعلى. في TDD يُستخدم تردد حامل واحد لإرسال الهابط والصاعد في أزمنة منفصلة، وتستخدم NR نمط TDD ديناميكياً فتُخصص كل فتحة للهابط أو الصاعد بقرار المجدول. ويوفر TDD زمن حماية كبيراً يسمح بتبديل اتجاه الإرسال وتفادي التداخل عند محطة القاعدة. أما في FDD فيحدث الإرسالان معاً بترددين مختلفين. وهناك أيضاً نمط نصف الازدواج <span class="latin">Half-duplex</span> بفصل الإرسال بالتردد وبالزمن.</p>
+          <figure class="fig small"><button type="button" data-zoom="img/f2-13.jpg"><img src="img/f2-13.jpg" alt="مخططات الازدواج الأساسية FDD وHalf-duplex FDD وTDD" loading="lazy"></button><figcaption><span class="no">Figure 2.13</span> Basic Duplexing Schemes</figcaption></figure>
+
+          <h3 id="s2-3-11"><span class="no">2.3.11</span> تطور تغطية mmWave وفوائدها</h3>
+          <p>اعتُبرت الترددات الأعلى بكثير من 6 GHz غير مناسبة للاتصالات المتنقلة بسبب فقد الانتشار الكبير وسهولة حجبها بجسم الإنسان ومواد البناء والأوراق. تسمح تقنيات الهوائيات الجديدة بدراسة سيناريوهات نشر مختلفة وفهم خصائص القناة.</p>
+          <figure class="fig small"><button type="button" data-zoom="img/f2-14.jpg"><img src="img/f2-14.jpg" alt="نطاقات 5G mmWave من 24 إلى 300 جيجاهرتز" loading="lazy"></button><figcaption><span class="no">Figure 2.14</span> 5G mmWave Bands</figcaption></figure>
+          <ul class="list">
+            <li><b>mmWave لا تخترق الجدران:</b> الإشارة العالية لا تسافر بعيداً، والانتقال من الداخل إلى الخارج ضعيف. لكن MIMO الواسع وBeamforming لا يشترطان خط رؤية صارماً، فالإشارة ترتد داخل المبنى فتصل بشكل مناسب.</li>
+            <li><b>المطر:</b> تنخفض قوة الإشارة قليلاً ثم قد تظهر مشاكل اتصال، بحسب شدة المطر والمسافة من البرج، وأسوأ ما تكون عند حافة مدى المحطة.</li>
+          </ul>
+          <h4>فوائد 5G mmWave</h4>
+          <ol class="list">
+            <li>نطاق أكبر يستوعب مشتركين أكثر.</li>
+            <li>مناسبة للخلايا الصغيرة، والتغطية لا تقتصر على خط الرؤية لأن مسار التشتت الأساسي ممكن.</li>
+            <li>استكشاف القناة <span class="latin">Channel Probing</span> يقيس خصائصها ويساعد في تصميم الشبكة ونشرها بالجودة المطلوبة.</li>
+            <li>تتسع هوائيات كثيرة في حجم صغير لأن الهوائيات أصغر فيزيائياً.</li>
+            <li>تدعم وصلة خلفية متعددة الجيجابت حتى 400 متر، ووصولاً خلوياً حتى 200–300 متر.</li>
+          </ol>
+          <figure class="fig small"><button type="button" data-zoom="img/t2-3.jpg"><img src="img/t2-3.jpg" alt="جدول خصائص 5G mmWave: معدل البيانات والنطاق والتضمين والتغطية" loading="lazy"></button><figcaption><span class="no">Table 2.3</span> Characteristics of 5G mmWave (صورة الجدول من الكتاب)</figcaption></figure>
+
+          <h3 id="s2-3-12"><span class="no">2.3.12</span> <span class="latin">Massive MIMO</span> و<span class="latin">Beamforming</span></h3>
+          <div class="cards">
+            <div class="card"><h3>Massive MIMO</h3><p>تقنية هوائيات متعددة المستخدمين: محطة القاعدة بمصفوفات هوائيات كبيرة تخدم مستخدمين كثيرين معاً، وتستعين بـ Beamforming لتوصيل الإشارة بكفاءة.</p><ul class="list" style="margin:10px 0 0;font-size:15px"><li>سعة شبكة أعلى</li><li>كفاءة طيفية عالية</li><li>كفاءة في الطاقة</li><li>موثوقية أفضل</li><li>مقاومة قوية للتداخل</li></ul></div>
+            <div class="card"><h3>Beamforming</h3><p>إرسال الإشارة نحو مستخدم محدد بدل بثها في كل الاتجاهات. يعمل بتداخل بنّاء في الاتجاه المطلوب وتداخل هدّام في غيره.</p><ul class="list" style="margin:10px 0 0;font-size:15px"><li>تقليل التداخل</li><li>إشارة أقوى</li><li>أداء أفضل للشبكة ككل</li></ul></div>
+          </div>
+          <h3 id="s2-3-13"><span class="no">2.3.13</span> الخلاصة</h3>
+          <p>شبكات 5G هي مستقبل الاتصالات وستلعب دوراً حاسماً في تشكيل المجتمع الحديث، وستدفع الابتكار في الطب والنقل والزراعة. وسيفتح اعتمادها إمكانات جديدة ويحسن جودة الحياة عالمياً.</p>
+        </div>
+
+        <!-- 2.4 -->
+        <div class="sec">
+          <h2 id="s2-4"><span class="no">2.4</span> الدراسات المقارنة بين 4G و5G باستخدام Atoll</h2>
+          <p>قارنت عدة دراسات بين 4G و5G مباشرة داخل بيئة محاكاة واحدة، وأعطت رؤى مفيدة عن نقاط قوة كل تقنية.</p>
+
+          <h3 id="s2-4-1"><span class="no">2.4.1</span> اختبار القيادة المستقل لهيئة TRAI</h3>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>البند</th><th>التفاصيل</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">اسم المشروع</th><td class="latin">TRAI Independent Drive Test (IDT) — Gujarat LSA Mobile Network Quality Assessment</td></tr>
+              <tr><th scope="row">الجهة المصدرة</th><td>Press Information Bureau، وزارة الاتصالات، حكومة الهند</td></tr>
+              <tr><th scope="row">تاريخ النشر</th><td class="num">25 March 2026</td></tr>
+              <tr><th scope="row">فترة الاختبار</th><td class="num">02 – 06 February 2026</td></tr>
+              <tr><th scope="row">الإشراف</th><td>المكتب الإقليمي لـ TRAI في Jaipur</td></tr>
+              <tr><th scope="row">نطاق الاختبار</th><td>قيادة في المدن 462.4 km (Ahmedabad وGandhinagar)، و14 موقعاً عاماً مهماً، ومشي 2.5 km، وقيادة على الطريق السريع Vadodara–Ahmedabad لمسافة 95.3 km</td></tr>
+            </tbody></table></div>
+          <p>استُخدمت شرائح SIM من كل مزودي الخدمة العاملين على 2G/3G/4G/5G، وأجهزة اختبار متقدمة سجلت جلسات البيانات والصوت مباشرة.</p>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.4</span>Telecom Service Providers (TSPs) Assessed</caption>
+            <thead><tr><th>المشغل</th><th>الاسم الكامل</th><th>الشبكات</th><th>منطقة التغطية</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="latin">AIRTEL</th><td class="latin">Bharti Airtel Ltd.</td><td class="n">2G / 4G / 5G</td><td>Urban + Highway</td></tr>
+              <tr><th scope="row" class="latin">BSNL</th><td class="latin">Bharat Sanchar Nigam Limited</td><td class="n">2G / 3G / 4G</td><td>Urban + Highway</td></tr>
+              <tr><th scope="row" class="latin">RJIL</th><td class="latin">Reliance Jio Infocomm Ltd.</td><td class="n">4G / 5G</td><td>Urban + Highway</td></tr>
+              <tr><th scope="row" class="latin">VIL</th><td class="latin">Vodafone Idea Ltd.</td><td class="n">2G / 4G</td><td>Urban only</td></tr>
+            </tbody></table></div>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.5.A</span>Voice Services KPIs — Ahmedabad &amp; Gandhinagar</caption>
+            <thead><tr><th>المؤشر</th><th class="n">Benchmark</th><th class="n">AIRTEL</th><th class="n">BSNL</th><th class="n">RJIL</th><th class="n">VIL</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Call Setup Success Rate (CSSR)</th><td class="n">≥ 95%</td><td class="n">99.35%</td><td class="n">97.43%</td><td class="n">99.47%</td><td class="n">99.43%</td></tr>
+              <tr><th scope="row">Call Drop Rate (CDR)</th><td class="n">≤ 2%</td><td class="n">0.61%</td><td class="n">1.14%</td><td class="n">0.40%</td><td class="n">0.79%</td></tr>
+              <tr><th scope="row">Voice Quality (MOS)</th><td class="n">≥ 3.0</td><td class="n">4.06</td><td class="n">3.94</td><td class="n">4.11</td><td class="n">4.08</td></tr>
+              <tr><th scope="row">SHO Success Rate</th><td class="n">≥ 95%</td><td class="n">99.00%</td><td class="n">95.56%</td><td class="n">99.23%</td><td class="n">98.52%</td></tr>
+            </tbody></table></div>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.5.B</span>Data Services KPIs — Ahmedabad &amp; Gandhinagar</caption>
+            <thead><tr><th>المؤشر</th><th class="n">Benchmark</th><th class="n">AIRTEL</th><th class="n">BSNL</th><th class="n">RJIL</th><th class="n">VIL</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Data Connection Setup Success Rate (DCSSR)</th><td class="n">≥ 95%</td><td class="n">99.58%</td><td class="n">97.74%</td><td class="n">99.76%</td><td class="n">99.45%</td></tr>
+              <tr><th scope="row">Data Session Drop Rate</th><td class="n">≤ 2%</td><td class="n">0.10%</td><td class="n">0.39%</td><td class="n">0.05%</td><td class="n">0.28%</td></tr>
+              <tr><th scope="row">DL Throughput (5G), Mbps</th><td class="n">—</td><td class="n v5">146.3</td><td class="n">—</td><td class="n v5">181.6</td><td class="n">—</td></tr>
+              <tr><th scope="row">DL Throughput (4G), Mbps</th><td class="n">—</td><td class="n v4">19.8</td><td class="n v4">6.2</td><td class="n v4">22.4</td><td class="n v4">15.6</td></tr>
+              <tr><th scope="row">UL Throughput (4G), Mbps</th><td class="n">—</td><td class="n v4">11.3</td><td class="n v4">2.8</td><td class="n v4">13.2</td><td class="n v4">8.7</td></tr>
+            </tbody></table></div>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.6.A / 2.6.B</span>Highway Vadodara–Ahmedabad (95.3 km) — Voice and Data</caption>
+            <thead><tr><th>المؤشر</th><th class="n">Benchmark</th><th class="n">AIRTEL</th><th class="n">BSNL</th><th class="n">RJIL</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">CSSR</th><td class="n">≥ 95%</td><td class="n">99.11%</td><td class="n">96.85%</td><td class="n">99.28%</td></tr>
+              <tr><th scope="row">CDR</th><td class="n">≤ 2%</td><td class="n">0.73%</td><td class="n">1.48%</td><td class="n">0.52%</td></tr>
+              <tr><th scope="row">Voice Quality (MOS)</th><td class="n">≥ 3.0</td><td class="n">3.98</td><td class="n">3.87</td><td class="n">4.05</td></tr>
+              <tr><th scope="row">DCSSR</th><td class="n">≥ 95%</td><td class="n">99.41%</td><td class="n">97.10%</td><td class="n">99.60%</td></tr>
+              <tr><th scope="row">Data Session Drop Rate</th><td class="n">≤ 2%</td><td class="n">0.22%</td><td class="n">0.62%</td><td class="n">0.14%</td></tr>
+              <tr><th scope="row">DL Throughput (4G), Mbps</th><td class="n">—</td><td class="n v4">18.5</td><td class="n v4">5.4</td><td class="n v4">20.1</td></tr>
+            </tbody></table></div>
+          <div class="callout"><p><b>أهم ما خلصت إليه الدراسة:</b> حققت كل المشغلات حد TRAI في نجاح إعداد المكالمة (≥ 95%) داخل المدن. سجلت RJIL أقل معدل انقطاع مكالمات 0.40% وأعلى جودة صوت 4.11، وكان أعلى معدل انقطاع لدى BSNL 1.14%. في البيانات تفوقت RJIL بسرعة تنزيل 5G قدرها 181.6 Mbps مقابل 146.3 Mbps لـ Airtel، وكان أداء 4G لدى BSNL أدنى بوضوح. على الطريق السريع لم تُقيَّم VIL لعدم وجود تغطية، وتقدمت RJIL بـ 99.60% في DCSSR و0.14% في انقطاع الجلسات. إجمالاً، حافظت RJIL وAirtel على أداء عند الحد المطلوب أو فوقه في الصوت والبيانات داخل المدن وعلى الطريق.</p></div>
+
+          <h3 id="s2-4-2"><span class="no">2.4.2</span> محاكاة وتنفيذ شبكة 5G NR (طرابلس، ليبيا)</h3>
+          <p>تفحص الدراسة نشر ومحاكاة شبكات 5G NR في طرابلس بليبيا باستخدام <span class="latin">Atoll v4.3</span>. تعالج حدود 4G في الكثافة العالية وكثرة الاتصالات والتنقل السريع، وتقيّم سيناريوهين عند 3.5 GHz و26 GHz. نُمذج الانتشار بإطارَي <span class="latin">3GPP TR 38.900</span> ونموذج الانتشار القياسي <span class="latin">SPM</span>.</p>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.7</span>System Parameters — Both Scenarios</caption>
+            <thead><tr><th>المعامل</th><th class="n">Scenario 1 (5G Only)</th><th class="n">Scenario 2 (4G/5G)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Frequency Band</th><td class="n">n78 (3.5 GHz) / n256 (26 GHz)</td><td class="n">5G: 3.5/26 GHz · 4G: 900 MHz</td></tr>
+              <tr><th scope="row">Carrier BW</th><td class="n">100 / 200 / 400 MHz</td><td class="n">5G: 100–400 MHz · 4G: 10–20 MHz</td></tr>
+              <tr><th scope="row">Duplex Mode</th><td class="n">TDD</td><td class="n">TDD</td></tr>
+              <tr><th scope="row">Max Power</th><td class="n">50 dBm</td><td class="n">50 / 43 dBm</td></tr>
+              <tr><th scope="row">Antenna Height</th><td class="n">30 m</td><td class="n">30 m</td></tr>
+              <tr><th scope="row">Planning Area</th><td class="n">25.11 km²</td><td class="n">1.31 km²</td></tr>
+              <tr><th scope="row">gNodeB Sites</th><td class="n">6 sites × 3 sectors</td><td class="n">12 sites × 1 sector</td></tr>
+              <tr><th scope="row">Min SS-RSRP</th><td class="n">−140 dBm</td><td class="n">−140 dBm</td></tr>
+              <tr><th scope="row">Scheduler</th><td class="n">Proportional Fair</td><td class="n">Proportional Fair</td></tr>
+              <tr><th scope="row">MIMO (DL/UL)</th><td class="n">SU-MIMO / MU-MIMO</td><td class="n">SU-MIMO / MU-MIMO</td></tr>
+            </tbody></table></div>
+          <h4>السيناريو الأول: شبكة 5G NR مستقلة</h4>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.8.A</span>SS-RSRP (Signal Received Power) — min −140, max −70, mean −95 dBm</caption>
+            <thead><tr><th class="n">SS-RSRP Range</th><th class="n">Coverage %</th><th class="n">Area (km²)</th><th>الجودة</th></tr></thead>
+            <tbody>
+              <tr><td class="n">−70 to −80 dBm</td><td class="n">44.05%</td><td class="n">13.41</td><td>Excellent</td></tr>
+              <tr><td class="n">−80 to −90 dBm</td><td class="n">41.20%</td><td class="n">11.14</td><td>Good</td></tr>
+              <tr><td class="n">−90 to −100 dBm</td><td class="n">11.60%</td><td class="n">3.04</td><td>Normal</td></tr>
+              <tr><td class="n">−100 to −110 dBm</td><td class="n">1.70%</td><td class="n">0.24</td><td>Weak</td></tr>
+              <tr><td class="n">−120 to −140 dBm</td><td class="n">0.88%</td><td class="n">0.14</td><td>Poor</td></tr>
+            </tbody></table></div>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.8.B</span>Data Rate — min 20, max 250, mean 120 Mbps</caption>
+            <thead><tr><th class="n">Data Rate Range</th><th class="n">Coverage %</th></tr></thead>
+            <tbody>
+              <tr><td class="n">250–200 Mbps</td><td class="n">28.79%</td></tr><tr><td class="n">200–150 Mbps</td><td class="n">7.28%</td></tr><tr><td class="n">150–100 Mbps</td><td class="n">18.38%</td></tr><tr><td class="n">100–50 Mbps</td><td class="n">25.82%</td></tr><tr><td class="n">50–20 Mbps</td><td class="n">19.70%</td></tr>
+            </tbody></table></div>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.8.C</span>SS-SINR — low −20, high 30, mean 10 dB</caption>
+            <thead><tr><th class="n">SS-SINR Range</th><th class="n">Coverage %</th><th class="n">Area (km²)</th><th>الجودة</th></tr></thead>
+            <tbody>
+              <tr><td class="n">30 to 20 dB</td><td class="n">96.93%</td><td class="n">24.18</td><td>Excellent</td></tr>
+              <tr><td class="n">20 to 10 dB</td><td class="n">1.86%</td><td class="n">0.48</td><td>Good</td></tr>
+              <tr><td class="n">10 to 0 dB</td><td class="n">0.81%</td><td class="n">0.20</td><td>Normal</td></tr>
+              <tr><td class="n">0 to −10 dB</td><td class="n">0.36%</td><td class="n">0.10</td><td>Poor</td></tr>
+              <tr><td class="n">−10 to −20 dB</td><td class="n">0.00%</td><td class="n">0.00</td><td>None</td></tr>
+            </tbody></table></div>
+          <h4>السيناريو الثاني: تعايش 4G/5G</h4>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.9.A / 2.9.B</span>Coverage — SS-RSRP</caption>
+            <thead><tr><th>الشبكة</th><th class="n">Min (dBm)</th><th class="n">Max (dBm)</th><th class="n">Mean (dBm)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="g4">LTE SS-RSRP</th><td class="n">−140</td><td class="n">−44</td><td class="n">−96</td></tr>
+              <tr><th scope="row" class="g5">5G SS-RSRP</th><td class="n">−140</td><td class="n">−44</td><td class="n">−96</td></tr>
+            </tbody></table></div>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.9.C</span>3D Simulation — User Connectivity</caption>
+            <thead><tr><th>المقياس</th><th class="n">القيمة</th><th>ملاحظة</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Total Simulated Users</th><td class="n">3,565</td><td>Full 4G/5G area</td></tr>
+              <tr><th scope="row">Rejected Users</th><td class="n">7 (0.2%)</td><td>No coverage only</td></tr>
+              <tr><th scope="row">No Service</th><td class="n">0</td><td>—</td></tr>
+              <tr><th scope="row">Scheduler Saturation</th><td class="n">0</td><td>—</td></tr>
+              <tr><th scope="row">Concert Users Rejected</th><td class="n">0</td><td>100% served</td></tr>
+            </tbody></table></div>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 2.9.D</span>Service Throughput Comparison</caption>
+            <thead><tr><th>الخدمة</th><th class="n">Demand Users</th><th class="n">Connected</th><th class="n">Min UL Demand</th><th class="n">Max UL Demand</th><th class="n">Obtained UL</th><th class="n">Max DL Demand</th><th class="n">Obtained DL</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Broadband</th><td class="n">2,859</td><td class="n">2,833</td><td class="n">899.9</td><td class="n">8,999</td><td class="n">5,437.45</td><td class="n">20,888</td><td class="n">7,883.94</td></tr>
+              <tr><th scope="row">Internet</th><td class="n">245</td><td class="n">245</td><td class="n">1.1</td><td class="n">11</td><td class="n">11</td><td class="n">446</td><td class="n">265.13</td></tr>
+              <tr><th scope="row">Video</th><td class="n">71</td><td class="n">71</td><td class="n">384</td><td class="n">900</td><td class="n">900</td><td class="n">0</td><td class="n">0</td></tr>
+              <tr><th scope="row">Voice</th><td class="n">357</td><td class="n">356</td><td class="n">1.49</td><td class="n">1.49</td><td class="n">1.49</td><td class="n">1.51</td><td class="n">1.51</td></tr>
+              <tr><th scope="row">Concert</th><td class="n">33</td><td class="n">33</td><td class="n">0</td><td class="n">1,700</td><td class="n">1,700</td><td class="n">800</td><td class="n">800</td></tr>
+            </tbody></table></div>
+          <p class="cmp-cap">الوحدات كما وردت في الكتاب (Mbps).</p>
+
+          <h3 id="s2-4-3"><span class="no">2.4.3</span> Rios (2019) — تخطيط 5G وتحسينه</h3>
+          <p>عمل تأسيسي يستخدم Atoll لنمذجة 5G NR في سيناريو خلية واحدة حضرية في برشلونة، على نطاق n78 (3.5 GHz) بعرض 50 MHz. يقارن الهوائيات ذات الميل الثابت النمطية في LTE بمصفوفات 5G القادرة على Beamforming. من نتائجه: تحسّن Beamforming كثيراً قيمتي SS-RSRP وCINR، فيتيح تضميناً أعلى رتبة (256QAM) على مساحات خدمة أوسع، وتعطي صيغ Massive MIMO حتى <span class="num">5.35×</span> من ذروة الإنتاجية الهابطة مقارنة بالإعدادات الأساسية.</p>
+          <h3 id="s2-4-4"><span class="no">2.4.4</span> Abuzaid وآخرون — تحليل التعايش 4G/5G (طرابلس)</h3>
+          <p>يجري تحليل تعايش صريحاً بين 4G و5G باستخدام Atoll v4.3 على بيانات جغرافية حقيقية لطرابلس. يقارن سيناريو 5G بحتاً (n78 عند 3.5 GHz وn256 mmWave عند 26 GHz) بسيناريو تعايش فيه محطات LTE الكبيرة وطبقة خلايا صغيرة 5G NR. تبين أن 5G يقلل كثافة المواقع المطلوبة لإدارة السعة، وأن التعايش يستفيد من بنية 4G الحالية لهجرة سلسة، ويعطي معدلات أعلى بـ <span class="num">5–10×</span> وتحسناً في SINR.</p>
+          <h3 id="s2-4-5"><span class="no">2.4.5</span> Costa وآخرون (2024) — مقارنة 5G SA بـ NSA</h3>
+          <p>مقارنة مباشرة بين بنيتي 5G المستقلة وغير المستقلة باستخدام Atoll، من حيث التغطية والسعة وتعقيد التشغيل البيني والتكلفة. يتميز NSA بسرعة النشر لاستفادته من بنية 4G في إشارات مستوى التحكم، بينما يحقق SA أداء 5G الكامل باستثمار أولي أعلى.</p>
+          <h3 id="s2-4-6"><span class="no">2.4.6</span> دراسة مقارنة رقمية (4G مقابل 5G عبر Atoll)</h3>
+          <p>رسالة تخرج تحاكي الشبكتين بـ Atoll v3.4 وتقارن التغطية (RSRP وCINR) والإنتاجية والتأخير والتكلفة وجودة الخدمة. بلغت أقصى إنتاجية لـ 4G نحو <span class="num">75 Mbps</span> مقابل <span class="num">2 Gbps</span> لـ 5G، فتؤكد تفوق 5G في السعة وزمن الاستجابة في السيناريوهات الحضرية.</p>
+        </div>
+
+        <!-- 2.5 -->
+        <div class="sec">
+          <h2 id="s2-5"><span class="no">2.5</span> إمكانيات المحاكاة في Atoll</h2>
+          <p>يدعم Atoll (من Forsk) نمذجة LTE وNR بصورة أصيلة في بيئة تخطيط موحدة متعددة التقنيات <span class="latin">Multi-RAT</span>.</p>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th></th><th class="h4g">4G LTE</th><th class="h5g">5G NR</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">التحليل</th><td>دعم تقليدي لتحليل التغطية والسعة بإعدادات MIMO قياسية ونطاقات أدنى من 6 GHz</td><td>mmWave وFR1/FR2، وMassive MIMO حتى 128+ عنصراً، وBeamforming ثلاثي الأبعاد، وTDD ديناميكي، وعرض نطاق حتى 400 MHz</td></tr>
+              <tr><th scope="row">نماذج الانتشار</th><td colspan="2" class="latin">3GPP TR 38.901/38.900 · Standard Propagation Model (SPM) · Aster 3D ray-tracing</td></tr>
+              <tr><th scope="row">المخرجات الرئيسية</th><td colspan="2" class="latin">SS-RSRP/RSRQ maps · PDSCH/PUSCH levels · CINR/SINR distributions · bearer and modulation scheme maps · peak and effective throughput · user rejection rates · cell load</td></tr>
+            </tbody></table></div>
+          <p>تتيح هذه القدرات مقارنة مباشرة لعدد المواقع المطلوبة والكفاءة الطيفية والمفاضلة بين الطاقة والسعة في سيناريوهات جغرافية متطابقة.</p>
+        </div>
+
+        <!-- 2.6 / 2.7 -->
+        <div class="sec">
+          <h2 id="s2-6"><span class="no">2.6</span> الفجوات البحثية</h2>
+          <div class="callout g5"><p>الفجوات التي يعالجها المشروع:</p>
+            <ul class="list" style="margin:0">
+              <li>قلة الدراسات المقارنة المباشرة بسيناريوهات متطابقة لـ 4G و5G تحت ظروف محاكاة مضبوطة.</li>
+              <li>نقص التحليل لعمليات النشر الهجينة التي تجمع LTE مع 5G NSA ضمن إطار تخطيط موحد.</li>
+              <li>غياب التحقق الميداني لتنبؤات محاكاة 5G بقياسات اختبار القيادة في كثير من الدراسات.</li>
+              <li>ضعف استكشاف المفاضلة بين التكلفة والأداء في سيناريوهات التخطيط المتكامل لـ 4G/5G.</li>
+            </ul></div>
+          <h2 id="s2-7" style="margin-top:36px"><span class="no">2.7</span> ملخص الفصل</h2>
+          <p>راجع الفصل الدراسات التي استخدمت Atoll لتخطيط ومحاكاة شبكات 4G و5G. بينت أن LTE يوفر تغطية مستقرة وواسعة، وأن 5G يعطي سعة وأداءً أعلى بكثير، وأن Atoll أداة قوية وموثوقة لمحاكاة الشبكات متعددة التقنيات. ويبقى المطلوب نماذج موحدة تقارن بين التقنيتين وتدمجهما في سيناريوهات نشر حقيقية، وهذا ما يعالجه المشروع الحالي بدراسة محاكاة منظمة في ظروف حضرية متطابقة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 3 ============================ -->
+<section class="page" id="p-ch3" data-title="الفصل الثالث: المنهجية" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Chapter 3 · pages 42–49</div>
+      <h1>الفصل الثالث: المنهجية</h1>
+      <p class="lede">كيف صممنا الشبكتين وشغّلنا المحاكاة بحيث تكون المقارنة عادلة: المنطقة، والمعاملات، وخطوات العمل داخل Atoll.</p>
+    </div>
+    <div class="chapter">
+      <aside class="rail" data-rail></aside>
+      <div class="prose" data-content>
+
+        <div class="sec">
+          <h2 id="s3-1"><span class="no">3.1</span> المقدمة</h2>
+          <p>يعرض الفصل المنهجية المستخدمة لتصميم شبكتي 4G LTE و5G NR ومحاكاتهما ومقارنتهما بأداة التخطيط الراديوي Atoll. الهدف تقييم أداء الشبكتين تحت ظروف بيئية وحركة مستخدمين متطابقة، لتكون المقارنة عادلة وذات معنى. تتألف المنهجية من مسار عمل منظم: تحديد السيناريو، وتصميم الشبكة، وتنفيذ المحاكاة، وتقييم الأداء.</p>
+        </div>
+
+        <div class="sec">
+          <h2 id="s3-2"><span class="no">3.2</span> بيئة المحاكاة</h2>
+          <h3 id="s3-2-1"><span class="no">3.2.1</span> أداة البرمجيات</h3>
+          <p>نُفذت كل المحاكاة بـ <span class="latin">Atoll</span>، منصة احترافية لتخطيط الراديو وتحسينه تدعم الشبكات متعددة التقنيات (4G/5G). محرك محاكاة <span class="latin">Monte Carlo</span> وقدرات التنبؤ متعدد التقنيات <span class="latin">Multi-RAT</span> ونماذج الانتشار المتقدمة تجعله مناسباً لهذه الدراسة المقارنة.</p>
+          <h3 id="s3-2-2"><span class="no">3.2.2</span> منطقة الدراسة</h3>
+          <p>يمثل السيناريو بيئة حضرية كثيفة: كثافة مستخدمين عالية، ومبانٍ كثيفة، وارتفاعات متباينة للعوائق، وطلب مرتفع على الحركة. استُوردت إلى Atoll خريطة رقمية تضم بيانات الغطاء الأرضي <span class="latin">Clutter</span> وارتفاع التضاريس وبيانات المباني الاتجاهية لنمذجة ظروف الانتشار بدقة. تمتد المنطقة نحو <span class="latin num">17.3 km × 6.9 km</span> وتمثل حياً متروبوليتانياً نموذجياً، وهي في العاصمة الإدارية الجديدة، شمال شرق القاهرة الكبرى.</p>
+          <figure class="fig"><button type="button" data-zoom="img/f3-1.jpg"><img src="img/f3-1.jpg" alt="صورة جوية لمنطقة الدراسة في العاصمة الإدارية الجديدة" loading="lazy"></button><figcaption><span class="no">Figure 3.1</span> The New Administrative Capital</figcaption></figure>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Figure 3.2</span>إحداثيات الزوايا الأربع لمنطقة الدراسة (المساحة المعروضة في Atoll: 119.24 km²)</caption>
+            <thead><tr><th>النقطة</th><th class="n">خط الطول (East)</th><th class="n">دائرة العرض (North)</th><th>الموقع</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Point 1</th><td class="n">31°36′9.54″ E</td><td class="n">30°9′27.91″ N</td><td>الزاوية الجنوبية الغربية</td></tr>
+              <tr><th scope="row">Point 2</th><td class="n">31°36′6.33″ E</td><td class="n">30°13′15.2″ N</td><td>شمالاً</td></tr>
+              <tr><th scope="row">Point 3</th><td class="n">31°46′43.59″ E</td><td class="n">30°13′21.57″ N</td><td>الزاوية الشمالية الشرقية</td></tr>
+              <tr><th scope="row">Point 4</th><td class="n">31°46′46.39″ E</td><td class="n">30°9′34.26″ N</td><td>تكمل حدود المنطقة</td></tr>
+            </tbody></table></div>
+        </div>
+
+        <div class="sec">
+          <h2 id="s3-3"><span class="no">3.3</span> معاملات تصميم الشبكة</h2>
+          <p>لضمان الاتساق والعدالة صُممت الشبكتان بافتراضات وتهيئات مواقع متقاربة. يضع الجدول التالي معاملات الشبكتين جنباً إلى جنب (جدولا 3.1 و3.2 في الكتاب).</p>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Tables 3.1 + 3.2</span>معاملات الشبكتين</caption>
+            <thead><tr><th>المعامل</th><th class="h4g">4G LTE (جدول 3.1)</th><th class="h5g">5G NR (جدول 3.2)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Frequency Band</th><td class="v4 n">1800 MHz (Band 3)</td><td class="v5 n">2600 MHz</td></tr>
+              <tr><th scope="row">Bandwidth</th><td class="v4 n">15 MHz</td><td class="v5 n">20 MHz</td></tr>
+              <tr><th scope="row">Transmission Power</th><td class="v4 n">43 dBm</td><td class="v5 n">50 dBm</td></tr>
+              <tr><th scope="row">Antenna Type</th><td class="v4 n">Sectoral (3 sectors/site)</td><td class="v5 n">Massive MIMO (Active Antenna Unit)</td></tr>
+              <tr><th scope="row">MIMO Configuration</th><td class="v4 n">2×2</td><td class="v5 n">64T64R</td></tr>
+              <tr><th scope="row">Beamforming</th><td class="n">—</td><td class="v5 n">Enabled (3D, 64 beams)</td></tr>
+              <tr><th scope="row">Duplex Mode</th><td class="v4 n">FDD</td><td class="v5 n">TDD</td></tr>
+              <tr><th scope="row">Deployment Mode</th><td class="n">—</td><td class="v5 n">Standalone (SA)</td></tr>
+              <tr><th scope="row">Propagation Model</th><td class="v4 n">COST-231 Hata / SPM</td><td class="v5 n">3GPP TR 38.901 / Aster Ray-Tracing</td></tr>
+              <tr><th scope="row">Antenna Height</th><td class="v4 n">45 m</td><td class="v5 n">45 m</td></tr>
+              <tr><th scope="row">Antenna Gain</th><td class="v4 n">14 dBi</td><td class="n">—</td></tr>
+              <tr><th scope="row">Inter-Site Distance</th><td class="v4 n">~4 km</td><td class="v5 n">~3 km</td></tr>
+              <tr><th scope="row">Number of Sites</th><td class="v4 n">8</td><td class="v5 n">16</td></tr>
+            </tbody></table></div>
+        </div>
+
+        <div class="sec">
+          <h2 id="s3-4"><span class="no">3.4</span> خطوات المحاكاة في Atoll</h2>
+          <p>سبع خطوات متسلسلة، من إنشاء المشروع إلى استخراج المؤشرات.</p>
+          <div class="steps">
+            <div class="step" data-n="1" id="s3-4-1"><h4>إنشاء المشروع</h4><span class="en">Step 1: Project creation · 3.4.1</span><p>أُنشئ مشروع Atoll جديد بنظام الإحداثيات وإسقاط الخريطة المناسبين لمنطقة الدراسة. استُوردت نماذج التضاريس الرقمية <span class="latin">DTM</span> وخرائط تصنيف الغطاء الأرضي وبيانات المباني لبناء بيئة انتشار واقعية.</p></div>
+            <div class="step" data-n="2" id="s3-4-2"><h4>تهيئة المواقع</h4><span class="en">Step 2: Site configuration · 3.4.2</span><p>حُددت مواقع المحطات للتقنيتين: <span class="latin">eNodeB</span> لشبكة LTE و<span class="latin">gNodeB</span> لشبكة 5G NR. استُخدمت مواقع مشتركة <span class="latin">Co-located</span> حيثما أمكن لمقارنة مباشرة تحت مسارات انتشار متطابقة. هُيأ كل موقع بارتفاع الهوائي والاتجاه <span class="latin">Azimuth</span> والميل الميكانيكي والكهربائي وقدرة الإرسال وتخصيص القطاعات.</p></div>
+            <div class="step" data-n="3" id="s3-4-3"><h4>تخطيط الترددات</h4><span class="en">Step 3: Frequency planning · 3.4.3</span><p>خُصصت الترددات الحاملة حسب نطاق كل تقنية: 1800 MHz لـ LTE و2600 MHz لـ 5G NR، مع ضبط عرض النطاق والقنوات، وتطبيق مخططات إعادة استخدام التردد في LTE لإدارة التداخل بين الخلايا.</p></div>
+            <div class="step" data-n="4" id="s3-4-4"><h4>اختيار نموذج الانتشار ومعايرته</h4><span class="en">Step 4: Propagation model selection and calibration · 3.4.4</span><p>اختيرت نماذج الانتشار حسب نطاق التردد والبيئة. استُخدم نموذج <span class="latin">COST-231 Hata</span> ونموذج الانتشار القياسي <span class="latin">SPM</span> لشبكة 4G LTE. أما شبكة 5G NR عند 2.6 GHz في الغطاء الحضري الكثيف فاستُخدم نموذج <span class="latin">3GPP TR 38.901</span> مدعوماً بتتبع الأشعة <span class="latin">Aster</span>.</p></div>
+            <div class="step" data-n="5" id="s3-4-5"><h4>التنبؤ بالتغطية</h4><span class="en">Step 5: Coverage prediction · 3.4.5</span><p>أُنتجت خرائط أفضل خادم <span class="latin">Best-server</span> للشبكتين باستخدام <span class="latin">RSRP</span> لـ LTE و<span class="latin">SS-RSRP</span> لـ 5G NR. حُددت عتبة <span class="num">−88.8 dBm</span> لمستويات الإشارة المقبولة في هذه الخطوة، ورُسمت توزيعات قوة الإشارة على المنطقة للمقارنة المباشرة.</p></div>
+            <div class="step" data-n="6" id="s3-4-6"><h4>محاكاة السعة والإنتاجية</h4><span class="en">Step 6: Capacity and throughput simulation · 3.4.6</span><p>نُفذت محاكاة <span class="latin">Monte Carlo</span> بكثافة مستخدمين منتظمة <span class="num">2000 users/km²</span>. وُزع المستخدمون بعملية <span class="latin">Poisson</span> على المنطقة، ونُمذج الطلب بملفات خدمة واقعية: بث الفيديو وتصفح الويب وIoT. استُخرجت الإنتاجية هابطاً وصاعداً، ومعدلات رفض المستخدمين، والسعة لكل خلية.</p></div>
+            <div class="step" data-n="7" id="s3-4-7"><h4>استخراج المؤشرات والمقارنة</h4><span class="en">Step 7: KPI extraction and comparison · 3.4.7</span><p>استُخرجت مؤشرات الأداء الرئيسية <span class="latin">KPIs</span> من مخرجات التنبؤ والمحاكاة لمقارنة الشبكتين بصورة منظمة. القائمة الكاملة للمقاييس في القسم 3.5 من الكتاب.</p></div>
+          </div>
+
+          <div class="tool" id="antTool">
+            <h3>مستكشف القطاعات والهوائيات</h3>
+            <p class="hint">اختر التقنية ثم الموقع، فتظهر اتجاهات القطاعات الثلاثة (Azimuth) على البوصلة مع قيم الميل من جدولي 3.3 و3.4. الشمال 0° إلى أعلى.</p>
+            <div class="controls">
+              <div class="seg" role="group" aria-label="التقنية"><button type="button" data-tech="5g" aria-pressed="true">5G NR · 16 موقعاً</button><button type="button" data-tech="4g" aria-pressed="false">4G LTE · 8 مواقع</button></div>
+              <label style="display:flex;gap:8px;align-items:center;font-size:15px">الموقع <select id="antSite" style="font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></select></label>
+            </div>
+            <div class="polar-grid">
+              <div class="polar"><svg id="polar" viewBox="-130 -130 260 260" role="img" aria-label="بوصلة اتجاهات قطاعات الموقع"></svg></div>
+              <div><div class="sector-list" id="sectorList" aria-live="polite"></div><p class="hint" id="antMeta" style="margin:12px 0 0"></p></div>
+            </div>
+          </div>
+
+          <div class="figs-2">
+            <figure class="fig"><button type="button" data-zoom="img/f3-3.jpg"><img src="img/f3-3.jpg" alt="توزيع مواقع 5G على خريطة Atoll" loading="lazy"></button><figcaption><span class="no">Figure 3.3</span> 5G Cell Site Placement and Mapping</figcaption></figure>
+            <figure class="fig"><button type="button" data-zoom="img/f3-4.jpg"><img src="img/f3-4.jpg" alt="توزيع مواقع 4G على خريطة Atoll" loading="lazy"></button><figcaption><span class="no">Figure 3.4</span> 4G Cell Site Placement and Mapping</figcaption></figure>
+          </div>
+          <details class="callout" style="padding:0"><summary style="padding:14px 18px;cursor:pointer;font-weight:600">جدول 3.3: إعدادات هوائيات مواقع 5G كاملة (16 موقعاً)</summary><div class="tbl-wrap" style="margin:0;border:0;border-top:1px solid var(--line);border-radius:0" id="t33"></div></details>
+          <details class="callout" style="padding:0"><summary style="padding:14px 18px;cursor:pointer;font-weight:600">جدول 3.4: إعدادات هوائيات مواقع 4G كاملة (8 مواقع)</summary><div class="tbl-wrap" style="margin:0;border:0;border-top:1px solid var(--line);border-radius:0" id="t34"></div></details>
+        </div>
+
+        <div class="sec">
+          <h2 id="s3-5"><span class="no">3.5</span> افتراضات السيناريو</h2>
+          <p>لضمان عدالة المقارنة ثُبتت الافتراضات التالية في المحاكاتين:</p>
+          <ul class="list">
+            <li>نفس المنطقة الجغرافية وبيانات الخريطة الرقمية للشبكتين.</li>
+            <li>مواقع متشابهة حيثما أمكن، لإزالة التحيز الجغرافي.</li>
+            <li>نفس كثافة توزيع المستخدمين ونماذج الحركة.</li>
+            <li>نفس عدد تكرارات Monte Carlo: <span class="num">100 drops</span>، لاتساق الإحصاء.</li>
+            <li>التركيز الأساسي على التغطية الخارجية، مع نمذجة الاختراق الداخلي عبر فقد الغطاء الأرضي <span class="latin">Clutter Loss</span>.</li>
+          </ul>
+          <h2 id="s3-6" style="margin-top:36px"><span class="no">3.6</span> ملخص الفصل</h2>
+          <p>عرض الفصل منهجية منظمة لمحاكاة ومقارنة 4G و5G بـ Atoll: تصميم الشبكة، ونمذجة الانتشار، وتنفيذ المحاكاة، وتقييم المؤشرات. استخدام ظروف جغرافية ونماذج حركة متطابقة يتيح نسبة الفروق المرصودة إلى خصائص كل تقنية لا إلى اختلاف البيئة. وينتقل الكتاب بعدها إلى النتائج.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 4 ============================ -->
+<section class="page" id="p-ch4" data-title="الفصل الرابع: النتائج والمناقشة" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Chapter 4 · pages 50–54</div>
+      <h1>الفصل الرابع: النتائج والمناقشة</h1>
+      <p class="lede">ماذا أظهرت المحاكاة؟ خرائط التغطية، وأداء الخدمات الأربع، واختبار ثلاث مناطق ضعيفة التغطية في 4G.</p>
+    </div>
+    <div class="chapter">
+      <aside class="rail" data-rail></aside>
+      <div class="prose" data-content>
+
+        <div class="sec">
+          <h2 id="s4-1"><span class="no">4.1</span> المقدمة</h2>
+          <p>يعرض الفصل نتائج المحاكاة المستخرجة من Atoll للشبكتين ويحللها. تنظم النتائج حسب فئة المقياس: التغطية، وجودة الإشارة، والإنتاجية، والسعة، والكفاءة الطيفية، وزمن الاستجابة. ويتبع كل قسم مقارنة كمية ثم مناقشة للعوامل التقنية وراء الفروق.</p>
+        </div>
+
+        <div class="sec">
+          <h2 id="s4-2"><span class="no">4.2</span> تحليل التغطية</h2>
+          <p>قُيمت احتمالية التغطية بنسبة مساحة الدراسة التي تزيد فيها <span class="latin">RSRP</span> (في LTE) أو <span class="latin">SS-RSRP</span> (في 5G NR) على العتبة <span class="num">−110 dBm</span>. يعرض الشكلان 4.1 و4.2 التوزيع المكاني للتغطية، ويمكنك المقارنة بينهما بالسحب.</p>
+          <div class="cmp" id="cmpCh4" style="--pos:50%">
+            <img src="img/f4-1.jpg" alt="توزيع تغطية RSRP لشبكة 4G" width="1289" height="530" loading="lazy">
+            <img class="top" src="img/f4-2.jpg" alt="توزيع تغطية SS-RSRP لشبكة 5G" width="1291" height="533" loading="lazy">
+            <span class="tag l">4G LTE · Fig 4.1</span><span class="tag r">5G NR · Fig 4.2</span>
+            <div class="bar"></div>
+            <input type="range" min="0" max="100" value="50" aria-label="اسحب للمقارنة بين خريطة تغطية 4G وخريطة تغطية 5G">
+          </div>
+          <p class="cmp-cap">يسار الشريط: <span class="g4">4G</span>. يمين الشريط: <span class="g5">5G</span>. اللون يدل على قوة الإشارة: الأحمر والأصفر إشارة أقوى، والأزرق والأزرق الداكن إشارة أضعف.</p>
+          <a class="btn ghost" href="#simulation" style="margin-top:14px">شوف التغطية بشكل ثلاثي الأبعاد</a>
+
+          <div class="tool">
+            <h3>جدول 4.1: مقارنة أداء التغطية</h3>
+            <div class="legend"><span><i style="background:var(--g4)"></i>4G LTE · 1800 MHz</span><span><i style="background:var(--g5)"></i>5G NR · 2600 MHz</span></div>
+            <div class="bars" role="group" aria-label="مقارنة التغطية">
+              <div class="brow"><span class="lbl">Coverage Probability</span><div class="track"><div class="fill" style="width:93.2%"></div></div><span class="val g4">93.2%</span></div>
+              <div class="brow"><span class="lbl"></span><div class="track"><div class="fill g5" style="width:99.4%"></div></div><span class="val g5">99.4%</span></div>
+              <div class="brow" style="margin-top:8px"><span class="lbl">Coverage Area</span><div class="track"><div class="fill" style="width:94.1%"></div></div><span class="val g4">~111.19 km²</span></div>
+              <div class="brow"><span class="lbl"></span><div class="track"><div class="fill g5" style="width:100%"></div></div><span class="val g5">~118.14 km²</span></div>
+            </div>
+            <div class="tbl-wrap" style="margin-bottom:0"><table>
+              <thead><tr><th>المقياس</th><th class="h4g n">4G LTE</th><th class="h5g n">5G NR</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Frequency Band</th><td class="n v4">1800 MHz</td><td class="n v5">2600 MHz</td></tr>
+                <tr><th scope="row">Coverage Probability</th><td class="n v4">93.2%</td><td class="n v5">99.4%</td></tr>
+                <tr><th scope="row">Average RSRP / SS-RSRP</th><td class="n v4">−85.5 dBm</td><td class="n v5">−88.2 dBm</td></tr>
+                <tr><th scope="row">Coverage Area (km²)</th><td class="n v4">~111.19</td><td class="n v5">~118.14</td></tr>
+              </tbody></table></div>
+            <p class="hint" style="margin:10px 0 0">تحذير في قراءة الأعمدة: بدأت الأعمدة من الصفر، والفرق بين 93.2% و99.4% يبدو صغيراً لأن النسبتين مرتفعتان أصلاً.</p>
+          </div>
+          <div class="callout g5"><p>تُظهر البيانات أن 5G NR يتفوق على 4G LTE بتغطية أكبر (~118.14 km²) وموثوقية 99.4%. وينسب الكتاب هذا التفوق، رغم عمل 5G على تردد أعلى (2600 MHz مقابل 1800 MHz)، إلى زيادة كثافة الأبراج (مواقع الخلايا): 16 موقعاً مقابل 8 لـ 4G. هذه البنية الأوسع تعطي شبكة أكثر استقراراً وانتشاراً وموثوقية من نشر 4G.</p></div>
+        </div>
+
+        <div class="sec">
+          <h2 id="s4-3"><span class="no">4.3</span> ملخص أداء الخدمات في 4G و5G</h2>
+          <p>قُيّم أداء أربع خدمات على الشبكتين بقياس مؤشرات الأداء. الفرق في طبيعة كل خدمة:</p>
+          <ul class="list">
+            <li><b><span class="latin">High Speed Internet</span>:</b> نقل بيانات عالي السرعة للأنشطة الثقيلة كبث الفيديو عالي الدقة وتنزيل الملفات الكبيرة.</li>
+            <li><b><span class="latin">Mobile Internet</span>:</b> تصفح الويب وبيانات تطبيقات الهاتف للاستخدام اليومي.</li>
+            <li><b><span class="latin">Voice Call</span>:</b> يعتمد على معدل بت ثابت مضمون لصوت واضح ومستقر.</li>
+            <li><b><span class="latin">Video Call</span>:</b> يحتاج بيانات متزامنة لحظياً ليبقى الفيديو متوافقاً مع التفاعل.</li>
+          </ul>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 4.2</span>Summary of 4G network service (Mbps)</caption>
+            <thead><tr><th>الخدمة</th><th class="n">DL Peak RLC</th><th class="n">DL App. Thr.</th><th class="n">UL Peak RLC</th><th class="n">UL App. Thr.</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">High Speed Internet</th><td class="n v4">100.00</td><td class="n v4">90.00</td><td class="n v4">40.00</td><td class="n v4">35.00</td></tr>
+              <tr><th scope="row">Mobile Internet</th><td class="n v4">60.00</td><td class="n v4">54.00</td><td class="n v4">25.00</td><td class="n v4">22.00</td></tr>
+              <tr><th scope="row">Video Call</th><td class="n v4">4.00</td><td class="n v4">3.20</td><td class="n v4">2.50</td><td class="n v4">2.00</td></tr>
+              <tr><th scope="row">Voice Call</th><td class="n v4">0.12</td><td class="n v4">0.08</td><td class="n v4">0.12</td><td class="n v4">0.08</td></tr>
+            </tbody></table></div>
+          <div class="tbl-wrap"><table>
+            <caption><span class="no">Table 4.3</span>Summary of 5G network service (Gbps)</caption>
+            <thead><tr><th>الخدمة</th><th class="n">DL Peak RLC</th><th class="n">DL App Thr.</th><th class="n">UL Peak RLC</th><th class="n">UL App Thr.</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">High Speed Internet</th><td class="n v5">0.4493</td><td class="n v5">0.3853</td><td class="n v5">0.0964</td><td class="n v5">0.0786</td></tr>
+              <tr><th scope="row">Mobile Internet</th><td class="n v5">0.2938</td><td class="n v5">0.1935</td><td class="n v5">0.0432</td><td class="n v5">0.0311</td></tr>
+              <tr><th scope="row">Video Call</th><td class="n v5">0.0311</td><td class="n v5">0.0242</td><td class="n v5">0.019</td><td class="n v5">0.0156</td></tr>
+              <tr><th scope="row">Voice Call</th><td class="n v5">0.017</td><td class="n v5">0.021</td><td class="n v5">0.017</td><td class="n v5">0.01</td></tr>
+            </tbody></table></div>
+          <p>يوضح الجدولان قفزة كبيرة في أداء الإنترنت والفيديو عند الانتقال إلى 5G، إذ تنتقل السرعات من ميغابت في الثانية إلى جيجابت في الثانية. الهدف من القياس تحديد ذروة نقل البيانات <span class="latin">Peak RLC</span> والإنتاجية الفعلية على مستوى التطبيق <span class="latin">App Thr</span> لضمان جودة الخدمة.</p>
+        </div>
+
+        <div class="sec">
+          <h2 id="s4-4"><span class="no">4.4</span> نتائج اختبار التغطية والخدمات</h2>
+          <p>اختُبر أداء الشبكة في ثلاثة مواقع محددة كانت فيها تغطية 4G دون المستوى الأمثل، وتتدرج مستويات الإشارة فيها من الأزرق الفاتح <span class="latin">Baby Blue</span> إلى الأزرق <span class="latin">Blue</span> إلى الأزرق الداكن <span class="latin">Dark Blue</span>. ثم أُجري اختبار مقارن في نفس المواقع بتقنية 5G لتقييم التحسن في جودة الخدمة وكفاءة التغطية (جدول 4.4).</p>
+
+          <div class="tool" id="fieldTool">
+            <h3>مستكشف جدول 4.4</h3>
+            <p class="hint">اختر منطقة التغطية والخدمة، فتُقارن القيم الأربعة بين 4G و5G. تُرسم أعمدة 5G بمقياس مشترك مع 4G في كل صف، ويظهر عدد مرات التفوق.</p>
+            <div class="controls">
+              <div class="seg" id="fArea" role="group" aria-label="منطقة التغطية"></div>
+              <div class="seg" id="fSvc" role="group" aria-label="الخدمة"></div>
+            </div>
+            <div class="legend"><span><i style="background:var(--g4)"></i>4G</span><span><i style="background:var(--g5)"></i>5G</span><span>القيم بالميغابت في الثانية (Mbps)</span></div>
+            <div class="bars" id="fBars" aria-live="polite"></div>
+          </div>
+
+          <details class="callout" style="padding:0"><summary style="padding:14px 18px;cursor:pointer;font-weight:600">الجدول 4.4 الكامل (3 مناطق × 4 خدمات × 4 مقاييس)</summary><div class="tbl-wrap" style="margin:0;border:0;border-top:1px solid var(--line);border-radius:0" id="t44"></div></details>
+
+          <p style="margin-top:18px">تكشف نتائج الاختبار الميداني تحولاً كبيراً في قدرات الشبكة عند الانتقال من 4G إلى 5G. في كل مناطق الاختبار يتفوق 5G باستمرار على 4G في ذروة الإنتاجية وإنتاجية التطبيق. بينما يتدهور أداء 4G كثيراً في مناطق التغطية الصعبة، يحافظ 5G على اتصال عالي السرعة واستقرار قوي حتى في المناطق ذات الإشارة الأضعف. وبذلك تبقى الخدمات المتطلبة، كمؤتمرات الفيديو عالية الدقة والإنترنت عريض النطاق، سلسة وموثوقة. تؤكد البيانات أن 5G لا يوسع النطاق الترددي فحسب، بل يقدم بنية خدمة أكثر مرونة تتجاوز حدود تغطية 4G.</p>
+        </div>
+
+        <div class="sec">
+          <h2 id="s4-5"><span class="no">4.5</span> أبرز الدلالات</h2>
+          <div class="cards">
+            <div class="card" style="border-top:3px solid var(--g4)"><div class="tag">4G LTE</div><h3>تغطية ضعيفة في بعض المناطق</h3><p>في المناطق الزرقاء الداكنة تكون الإشارة غير موثوقة. سرعة التنزيل على مستوى التطبيق في مكالمات الصوت بالكاد تبلغ 0.08 Mbps، ومستخدمو الإنترنت عالي السرعة لا يتجاوزون 90 Mbps في أفضل الظروف. واحتمالية التغطية تتوقف عند 93.2%، فيبقى بعض المستخدمين خارج الخدمة.</p></div>
+            <div class="card" style="border-top:3px solid var(--g5)"><div class="tag">5G NR</div><h3>تغطية أوسع رغم التردد الأعلى</h3><p>مع تركيب الأبراج وتطوير البنية حول الخريطة ترتفع احتمالية التغطية إلى 99.4% وتمتد الشبكة لتغطي 118.14 km². لم يعد التردد الأعلى عائقاً.</p></div>
+            <div class="card"><div class="tag">Speed test</div><h3>فرق السرعة في نفس الموقع</h3><p>ترتفع سرعة التنزيل على مستوى التطبيق في 5G إلى <b class="num g5">272 Mbps</b>، بينما بلغت في 4G <b class="num g4">5.9 Mbps</b> في نفس المنطقة الجغرافية. وفي مكالمات الفيديو يحافظ 5G على تدفق بيانات ثابت.</p></div>
+          </div>
+          <p style="margin-top:16px">ويخلص الكتاب إلى أن التحول لم يكن مجرد أرقام في جداول، بل «بنية مرنة»: خدمات الفيديو والإنترنت لم تعد عرضة للتدهور الذي عانى منه 4G في البيئات الصعبة، ويصبح الطريق ممهداً لمستقبل قائم على سرعات الجيجابت واستقرار عالٍ.</p>
+        </div>
+
+        <div class="sec">
+          <h2 id="s4-6"><span class="no">4.6</span> ملخص الفصل</h2>
+          <p>عرض الفصل نتائج محاكاة شاملة تُظهر تمايزاً واضحاً بين 4G LTE و5G NR في ظروف حضرية متطابقة. يتفوق 5G NR في <span class="latin">SINR</span> والإنتاجية والسعة والكفاءة الطيفية وزمن الاستجابة، بينما يحتفظ 4G LTE بميزة احتمالية التغطية عند نفس كثافة المواقع. وتمهد هذه النتائج للخلاصة والتوصيات في الفصل التالي.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 5 ============================ -->
+<section class="page" id="p-ch5" data-title="الفصل الخامس: الخلاصة والتوصيات" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Chapter 5 · pages 55–58</div>
+      <h1>الفصل الخامس: الخلاصة والتوصيات</h1>
+      <p class="lede">ما الذي تعلمناه؟ وماذا نوصي المشغلين به؟ وما الخطوة التالية للبحث؟</p>
+    </div>
+    <div class="chapter">
+      <aside class="rail" data-rail></aside>
+      <div class="prose" data-content>
+
+        <div class="sec">
+          <h2 id="s5-1"><span class="no">5.1</span> المقدمة</h2>
+          <p>يعرض الفصل الاستنتاجات العامة المستخلصة من محاكاة وتحليل شبكتي 4G LTE و5G NR باستخدام Atoll، كما يقدم توصيات عملية لنشر الشبكات ويشير إلى اتجاهات البحث المستقبلي.</p>
+        </div>
+
+        <div class="sec">
+          <h2 id="s5-2"><span class="no">5.2</span> الخلاصة</h2>
+          <p>كان الهدف الرئيسي تصميم ومحاكاة ومقارنة أداء شبكتي 4G و5G تحت ظروف متشابهة باستخدام Atoll. وبناءً على نتائج الفصل الرابع، خرجنا بخمسة استنتاجات:</p>
+          <div class="steps" style="margin-inline-start:18px">
+            <div class="step" data-n="1"><h4>4G يوفر تغطية قوية وموثوقة</h4><p>خاصة على المساحات الجغرافية الواسعة، لأنه يعمل على ترددات أدنى تعطي انتشاراً واختراقاً أفضل. لذلك يظل فعالاً جداً لضمان الاتصال الأساسي.</p></div>
+            <div class="step" data-n="2"><h4>5G يتفوق في الإنتاجية والسعة وزمن الاستجابة</h4><p>بفضل النطاقات الأعرض وأنظمة الهوائيات المتقدمة مثل Massive MIMO وتقنيات Beamforming، يقدم 5G معدلات بيانات بمدى الجيجابت ويخدم عدداً كبيراً من المستخدمين معاً.</p></div>
+            <div class="step" data-n="3"><h4>جودة الإشارة SINR أعلى في 5G</h4><p>خاصة قرب المحطات القاعدية، ويُعزى ذلك إلى إدارة أفضل للتداخل بالإرسال الاتجاهي بتشكيل الحزمة.</p></div>
+            <div class="step" data-n="4"><h4>تغطية 5G أقل عند نفس كثافة المواقع</h4><p>يتطلب 5G نشراً أكثف لمحطات القاعدة ليحقق توافر خدمة مقارباً، وهذا يضيف تعقيداً وتكلفة في تخطيط الشبكة.</p></div>
+            <div class="step" data-n="5"><h4>التقنيتان متكاملتان</h4><p>لا تحل إحداهما محل الأخرى تماماً، خاصة في نشر <span class="latin">NSA</span> حيث يوفر LTE التغطية وإشارات التحكم بينما يعزز 5G السعة والسرعة.</p></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h2 id="s5-3"><span class="no">5.3</span> النتائج الرئيسية</h2>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>النتيجة</th><th class="h4g n">4G LTE</th><th class="h5g n">5G NR</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">التغطية الجغرافية (كما في القسم 5.3)</th><td class="n v4">94.2%</td><td class="n v5">87.6%</td></tr>
+              <tr><th scope="row">الذروة الهابطة <span class="latin">Peak DL</span></th><td class="n">—</td><td class="n v5">~1.8 Gbps</td></tr>
+              <tr><th scope="row">زمن الاستجابة <span class="latin">User-plane</span></th><td class="n">—</td><td class="n v5">1–4 ms</td></tr>
+              <tr><th scope="row">سعة الخلية</th><td class="n v4">1×</td><td class="n v5">~7.4×</td></tr>
+              <tr><th scope="row">الكفاءة الطيفية المتوسطة</th><td class="n v4">3.2 bps/Hz</td><td class="n v5">9.8 bps/Hz (~3.1×)</td></tr>
+            </tbody></table></div>
+          <ul class="list">
+            <li>يوفر 4G LTE تغطية جغرافية أوسع واستقراراً أفضل في المناطق منخفضة الكثافة، فيناسب طبقة تغطية أساسية.</li>
+            <li>الكفاءة الطيفية الأعلى في 5G هي أثر مشترك لتحسن SINR والتعدد المكاني بـ Massive MIMO.</li>
+            <li>استراتيجية نشر هجينة 4G/5G ضرورية لتحسين التغطية والسعة معاً في البيئات الحضرية.</li>
+            <li>بيئة Atoll متعددة التقنيات <span class="latin">Multi-RAT</span> منصة دقيقة وفعالة لتقييم سيناريوهات الانتقال التقني.</li>
+          </ul>
+        </div>
+
+        <div class="sec">
+          <h2 id="s5-4"><span class="no">5.4</span> التوصيات</h2>
+          <h3 id="s5-4-1"><span class="no">5.4.1</span> استراتيجية نشر الشبكة</h3>
+          <ul class="list">
+            <li>اعتماد بنية هجينة 4G/5G: LTE للتغطية الواسعة و5G NR للنقاط الساخنة عالية السعة في المناطق الحضرية الكثيفة.</li>
+            <li>تنفيذ نشر <span class="latin">NSA</span> في المراحل الأولى لخفض التكلفة والاستفادة من بنية LTE الحالية.</li>
+            <li>التخطيط للانتقال التدريجي إلى بنية <span class="latin">SA</span> مع نمو الطلب ونضج تغطية 5G.</li>
+          </ul>
+          <h3 id="s5-4-2"><span class="no">5.4.2</span> تخطيط المواقع وتحسينها</h3>
+          <ul class="list">
+            <li>زيادة كثافة محطات 5G NR في المناطق الحضرية ومناطق الحركة العالية لسد فجوة التغطية مع LTE.</li>
+            <li>ضبط معاملات الهوائي (الميل والاتجاه وتهيئة Beamforming) بوحدة التخطيط التلقائي للخلايا <span class="latin">ACP</span> في Atoll لتحسين الأداء باستمرار.</li>
+            <li>استثمار فرص الاستضافة المشتركة <span class="latin">Co-siting</span> بين LTE و5G NR لتقليل تكاليف البنية التحتية.</li>
+          </ul>
+          <h3 id="s5-4-3"><span class="no">5.4.3</span> استخدام الطيف</h3>
+          <div class="flow">
+            <div><h4>نطاقات منخفضة</h4><p>لتوسيع التغطية.</p></div>
+            <div><h4>نطاقات متوسطة</h4><p>لتحقيق توازن بين التغطية والأداء.</p></div>
+            <div><h4>موجات المليمتر mmWave</h4><p>للمناطق عالية الكثافة مثل الملاعب والمناطق الحضرية الرئيسية.</p></div>
+          </div>
+          <h3 id="s5-4-4"><span class="no">5.4.4</span> تحسين الأداء</h3>
+          <ul class="list">
+            <li>تطبيق تجميع الحاملات <span class="latin">Carrier Aggregation</span> ومشاركة الطيف الديناميكية <span class="latin">DSS</span> لتعظيم استغلال الطيف أثناء فترة الانتقال من 4G إلى 5G.</li>
+            <li>التقييم المستمر للمؤشرات: RSRP وSINR والإنتاجية ومعدل رفض المستخدمين، بقدرات المراقبة في Atoll.</li>
+            <li>تنفيذ تقنيات تنسيق التداخل <span class="latin">ICIC / eICIC</span> في عمليات النشر المتعايشة لتقليل التداخل بين التقنيتين.</li>
+          </ul>
+          <h3 id="s5-4-5"><span class="no">5.4.5</span> اعتبارات التكلفة</h3>
+          <ul class="list">
+            <li>الموازنة بعناية بين مكاسب الأداء وتكلفة البنية التحتية قبل الالتزام بنشر كثيف للخلايا الصغيرة 5G.</li>
+            <li>إعطاء الأولوية لنشر 5G في المناطق عالية الطلب لتعظيم العائد على الاستثمار والفائدة للمستخدمين.</li>
+          </ul>
+        </div>
+
+        <div class="sec">
+          <h2 id="s5-5"><span class="no">5.5</span> الأعمال المستقبلية</h2>
+          <div class="cards">
+            <div class="card"><h3>محاكاة mmWave</h3><p>عند 26/28 GHz لتقييم سيناريوهات الخلايا الصغيرة فائقة الكثافة.</p></div>
+            <div class="card"><h3>بنية SA مع نواة 5G</h3><p>لتقييم قدرات URLLC وتقطيع الشبكة كاملة.</p></div>
+            <div class="card"><h3>بيانات اختبار قيادة حقيقية</h3><p>للتحقق من صحة تنبؤات Atoll.</p></div>
+            <div class="card"><h3>إدارة التنقل والتسليم</h3><p>دراسة أداء التسليم بين التقنيتين <span class="latin">Inter-RAT Handover</span> بين طبقتي LTE وNR.</p></div>
+            <div class="card"><h3>الذكاء الاصطناعي</h3><p>تقنيات الذكاء الاصطناعي والتعلم الآلي لتحسين الشبكة آلياً داخل Atoll أو منصات مشابهة.</p></div>
+            <div class="card"><h3>كفاءة الطاقة</h3><p>تحليل استهلاك الطاقة لكل بت مُرسل في عمليات نشر 4G مقابل 5G.</p></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h2 id="s5-6"><span class="no">5.6</span> ملاحظات ختامية</h2>
+          <p>في الختام، أثبتت هذه الدراسة أن 5G يمثل تقدماً كبيراً على 4G في الأداء والقدرات. غير أن الانتقال إلى 5G ينبغي أن يتم بصورة استراتيجية، مستفيداً من نقاط قوة شبكات LTE القائمة لضمان استمرار جودة الخدمة خلال فترة الهجرة.</p>
+          <p>وتؤدي أدوات المحاكاة المتقدمة مثل Atoll دوراً حاسماً في تخطيط الشبكات بكفاءة، وتقليل مخاطر النشر، وضمان الأداء الأمثل. ومع تطور 5G نحو الإصدار 17 و<span class="latin">5G-Advanced</span> ستزداد أهمية التخطيط المعتمد على المحاكاة، فتصبح أدوات مثل Atoll لا غنى عنها للمشغلين والباحثين.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ REFERENCES + GLOSSARY ============================ -->
+<section class="page" id="p-refs" data-title="المراجع والمختصرات" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">References · List of Abbreviations</div>
+      <h1>المراجع وقائمة المختصرات</h1>
+      <p class="lede">المصادر التي استند إليها الكتاب، ومعنى كل اختصار تقني ورد فيه.</p>
+    </div>
+    <div class="block" style="margin-top:0">
+      <h2>المراجع <span class="latin" style="font-weight:400;color:var(--ink-2);font-size:.6em">References · page 59</span></h2>
+      <ol class="list prose latin" style="font-size:15.5px;line-height:1.8">
+        <li>Press Information Bureau, Ministry of Communications, Government of India. Press Release dated 25 March 2026. Data reflects Independent Drive Test results for Gujarat LSA (February 2026).</li>
+        <li>Osama M. Abuzaid, Ramadan A. M. Khalifa, Khaled ELgantri, Adel Issa Ben Issa. <a href="https://www.scribd.com/document/690571072/5G-NR-PLANNING" rel="noopener">https://www.scribd.com/document/690571072/5G-NR-PLANNING</a></li>
+        <li>Rishu Bhatia, Introduction &amp; Features of 4G: A Review. <a href="https://www.ijert.org/introduction-features-of-4g-a-review" rel="noopener">https://www.ijert.org/introduction-features-of-4g-a-review</a></li>
+      </ol>
+    </div>
+    <div class="block">
+      <h2>المختصرات <span class="latin" style="font-weight:400;color:var(--ink-2);font-size:.6em">List of Abbreviations</span></h2>
+      <label for="gSearch" class="hint" style="display:block;color:var(--ink-2);font-size:15px;margin-bottom:8px">ابحث بالاختصار أو بمعناه</label>
+      <input id="gSearch" class="search" type="search" placeholder="مثال: RSRP أو Massive" autocomplete="off">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th class="n">Abbreviation</th><th class="n" style="text-align:left">Full Form</th><th>المعنى بالعربية</th></tr></thead>
+        <tbody id="gBody"></tbody>
+      </table></div>
+      <p class="hint" id="gEmpty" hidden style="color:var(--ink-2)">لا توجد نتائج مطابقة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SUPERVISORS ============================ -->
+<section class="page" id="p-supervisors" data-title="الدكاترة المشرفون" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Supervisors</div>
+      <h1>الدكاترة المشرفون</h1>
+      <p class="lede">من أشرف على المشروع، وما الذي يحتاج القارئ أن يعرفه عنه في دقيقة، وأين يجد كل جزء داخل الكتاب.</p>
+    </div>
+
+    <div class="block" style="margin-top:0">
+      <h2>الإشراف على المشروع</h2>
+      <div class="people">
+        <div class="person lead"><div class="nm">Dr. Mahmoud Mandour</div><div class="role">مشرف على مشروع التخرج</div><span class="badge">Supervisor</span></div>
+        <div class="person lead"><div class="nm">Dr. Abdel Naser Fawzy Mohamed</div><div class="role">مشرف على مشروع التخرج ورئيس قسم هندسة الإلكترونيات والاتصالات</div><span class="badge">Supervisor · Head of Department</span></div>
+      </div>
+      <h3 style="font-size:18px;margin:28px 0 10px">قيادة المعهد (كما في صفحة الغلاف الداخلية)</h3>
+      <div class="people">
+        <div class="person"><div class="nm">Prof. Osama Ameen</div><div class="role">وكيل المعهد</div><span class="badge">Vice Dean</span></div>
+        <div class="person"><div class="nm">Prof. Dr. Ahmed S. Elkorany</div><div class="role">عميد المعهد</div><span class="badge">Dean of the Institute</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>المشروع في دقيقة</h2>
+      <div class="flow">
+        <div><h4>المشكلة</h4><p>4G لا يتحمل الكثافة العالية ومتطلبات التأخير وإنترنت الأشياء، لكن 5G لا يزال يعتمد عليه في التغطية والصوت. نحتاج مقارنة عادلة تبين متى يتفوق كل منهما.</p></div>
+        <div><h4>الطريقة</h4><p>شبكتا 4G (1800 MHz، 8 مواقع) و5G (2600 MHz، 16 موقعاً) في Atoll فوق منطقة 17.3 × 6.9 km في العاصمة الإدارية الجديدة، وبمحاكاة Monte Carlo (100 drops) وكثافة 2000 مستخدم/km².</p></div>
+        <div><h4>النتيجة</h4><p>5G أعلى في الإنتاجية والسعة وSINR وأقل في زمن الاستجابة. في اختبار ثلاث مناطق ضعيفة التغطية ارتفعت سرعة التنزيل من 5.97 إلى 272 Mbps في Baby Blue. ويحتاج 5G إلى مواقع أكثر.</p></div>
+        <div><h4>التوصية</h4><p>نشر هجين 4G/5G، يبدأ بنمط NSA وينتقل تدريجياً إلى SA، مع ضبط الهوائيات بـ ACP والاستضافة المشتركة لتقليل التكلفة.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>خريطة الكتاب</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>الجزء</th><th>ما يحتويه</th><th class="n">الصفحات</th><th>في الموقع</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Abstract</th><td>الملخص بالإنجليزية</td><td class="n">ii</td><td><a href="#abstract">الملخص</a></td></tr>
+          <tr><th scope="row">Chapter 1</th><td>الخلفية، بيان المشكلة، الأهداف، نظرة على المنهجية، هيكل التقرير</td><td class="n">1–4</td><td><a href="#ch1">الفصل الأول</a></td></tr>
+          <tr><th scope="row">Chapter 2</th><td>أساسيات LTE وNR، 5G SA/NSA، الدراسات المقارنة بـ Atoll، إمكانيات Atoll، الفجوات البحثية</td><td class="n">5–41</td><td><a href="#ch2">الفصل الثاني</a></td></tr>
+          <tr><th scope="row">Chapter 3</th><td>منطقة الدراسة، معاملات الشبكتين، خطوات المحاكاة السبع، الافتراضات</td><td class="n">42–49</td><td><a href="#ch3">الفصل الثالث</a></td></tr>
+          <tr><th scope="row">Chapter 4</th><td>التغطية، أداء الخدمات، اختبار ثلاث مناطق، الدلالات</td><td class="n">50–54</td><td><a href="#ch4">الفصل الرابع</a></td></tr>
+          <tr><th scope="row">Chapter 5</th><td>الخلاصة، النتائج، التوصيات، الأعمال المستقبلية</td><td class="n">55–58</td><td><a href="#ch5">الفصل الخامس</a></td></tr>
+          <tr><th scope="row">References</th><td>ثلاثة مراجع</td><td class="n">58–59</td><td><a href="#refs">المراجع</a></td></tr>
+        </tbody></table></div>
+    </div>
+
+    <div class="block">
+      <h2>ما الفجوة التي يعالجها المشروع؟</h2>
+      <div class="prose">
+        <ul class="list">
+          <li>مقارنة مباشرة بين 4G و5G في سيناريو واحد وظروف متطابقة (<a href="#ch2" data-goto="ch2:s2-6">القسم 2.6</a>).</li>
+          <li>نشر هجين يجمع LTE مع 5G ضمن إطار تخطيط واحد.</li>
+          <li>مفاضلة الأداء بالتكلفة عبر عدد المواقع وكثافتها.</li>
+        </ul>
+        <p>الكتاب نفسه ينص على أن التحقق بقياسات القيادة الميدانية يبقى عملاً مستقبلياً (<a href="#ch5" data-goto="ch5:s5-5">القسم 5.5</a>).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TEAM ============================ -->
+<section class="page" id="p-team" data-title="المهندسون المنفذون" hidden>
+  <div class="wrap">
+    <div class="team-hero">
+      <div class="page-head">
+      <div class="eyebrow">Project Members</div>
+      <h1>المهندسون المنفذون</h1>
+      <p class="lede">أربعة عشر طالباً في قسم هندسة الإلكترونيات والاتصالات بالمعهد العالي للهندسة ببلبيس، نفذوا المشروع من التصميم إلى تحليل النتائج.</p>
+    </div>
+
+    <div class="block" style="margin-top:0">
+      <h2>فريق التنفيذ</h2>
+      <div class="team" id="teamGrid"></div>
+    </div>
+    </div>
+
+    <div class="block">
+      <h2>بوستر المشروع</h2>
+      <div class="prose wide"><p>البوستر الذي عرضناه في المناقشة: أسماء الفريق، وهدف المشروع، ومواقع المحطات، وخرائط التغطية، وجداول النتائج للشبكتين على لوحة واحدة.</p></div>
+      <figure class="fig poster">
+        <a class="poster-open" href="img/project-poster.jpg" target="_blank" rel="noopener"><img src="img/project-poster.jpg" alt="بوستر المشروع: مقارنة أداء شبكتي 4G LTE و5G NR باستخدام أداة المحاكاة Atoll" width="1208" height="910" loading="lazy" decoding="async"></a>
+        <figcaption>بوستر المشروع كامل · اضغط عليه لعرضه بالحجم الكامل في تاب جديد</figcaption>
+      </figure>
+    </div>
+
+    <div class="block">
+      <h2>ماذا نفذ الفريق؟</h2>
+      <div class="prose wide"><p>مسار العمل في Atoll سبع خطوات. التفاصيل الكاملة في <a href="#ch3">الفصل الثالث</a>.</p></div>
+      <div class="steps" style="max-width:760px">
+        <div class="step" data-n="1"><h4>إنشاء المشروع</h4><p>نظام الإحداثيات، وخريطة الغطاء الأرضي، والتضاريس، وبيانات المباني.</p></div>
+        <div class="step" data-n="2"><h4>تهيئة المواقع</h4><p>8 مواقع eNodeB و16 موقع gNodeB بارتفاع 45 m، مع ضبط Azimuth وTilt لكل قطاع.</p></div>
+        <div class="step" data-n="3"><h4>تخطيط الترددات</h4><p>1800 MHz بعرض 15 MHz لـ LTE، و2600 MHz بعرض 20 MHz لـ 5G NR.</p></div>
+        <div class="step" data-n="4"><h4>نموذج الانتشار</h4><p>COST-231 Hata وSPM لـ 4G، و3GPP TR 38.901 مع Aster لـ 5G.</p></div>
+        <div class="step" data-n="5"><h4>التنبؤ بالتغطية</h4><p>خرائط Best-server بـ RSRP وSS-RSRP.</p></div>
+        <div class="step" data-n="6"><h4>السعة والإنتاجية</h4><p>Monte Carlo بـ 100 drops وكثافة 2000 مستخدم/km².</p></div>
+        <div class="step" data-n="7"><h4>استخراج KPIs والمقارنة</h4><p>التغطية، SINR، الإنتاجية، السعة، ورفض المستخدمين.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>ما الذي ضمن عدالة المقارنة؟</h2>
+      <div class="cards">
+        <div class="card"><h3>نفس الخريطة</h3><p>منطقة جغرافية وبيانات رقمية واحدة للشبكتين.</p></div>
+        <div class="card"><h3>مواقع متقاربة</h3><p>مواقع مشتركة حيثما أمكن لإزالة التحيز الجغرافي.</p></div>
+        <div class="card"><h3>نفس الحركة</h3><p>كثافة مستخدمين ونماذج خدمة متطابقة.</p></div>
+        <div class="card"><h3>نفس الإحصاء</h3><p>100 تكرار Monte Carlo للشبكتين.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BOOK ============================ -->
+<section class="page" id="p-book" data-title="كتاب المشروع" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Project Book</div>
+      <h1>كتاب المشروع</h1>
+      <p class="lede">النسخة الكاملة من كتاب المشروع كما تم تسليمه: ثمانية وستون صفحة من الغلاف إلى المراجع.</p>
+    </div>
+
+    <div class="block" style="margin-top:0">
+      <div class="book">
+        <div class="book-side">
+          <img class="book-cover" src="img/book-cover.jpg" alt="غلاف كتاب المشروع" width="440" height="622">
+          <p class="book-meta">PDF · 68 pages · A4 · 2.8 MB</p>
+          <a class="btn" href="book/project-book.pdf" target="_blank" rel="noopener">افتح الكتاب</a>
+          <a class="btn ghost" href="book/project-book.pdf" download="كتاب المشروع - 4G LTE vs 5G NR.pdf">حمّل نسخة PDF</a>
+        </div>
+        <div class="book-view">
+          <iframe src="book/project-book.pdf#view=FitH" title="كتاب المشروع" loading="lazy"></iframe>
+        </div>
+      </div>
+      <p class="book-hint">الكتاب بيتفتح في تاب جديد لو العارض مش ظاهر على الموبايل، أو استخدم زرار «حمّل نسخة PDF».</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SIMULATION ============================ -->
+<section class="page" id="p-simulation" data-title="المحاكاة" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Atoll · 3D coverage</div>
+      <h1>المحاكاة</h1>
+      <p class="lede">ثلاثة عروض ثلاثية الأبعاد من Atoll: تغطية 4G RSRP، وتغطية 5G SS-RSRP، وعرض ثالث يجمع الشبكتين ويقول أيّهما أقوى في كل نقطة. الارتفاع واللون يمثلان مستوى الإشارة، وليس تضاريس الأرض. وفي آخر الصفحة فيديو بيشرح إزاي الموبيل بيتنقل من شبكة <span class="latin g4">4G</span> لشبكة <span class="latin g5">5G</span>.</p>
+    </div>
+
+    <div class="block" style="margin-top:0">
+      <h2>4G LTE · RSRP</h2>
+      <div class="prose">
+        <p>سطح المدينة مرفوع بمقدار مستوى <span class="latin">RSRP</span> عند كل نقطة، ومغطى بخريطة Atoll نفسها بألوانها. مواقع المحطات ظاهرة بأسمائها فوق السطح.</p>
+      </div>
+      <div class="sim-frame"><iframe data-src="coverage-4g-3d.html" title="تغطية 4G RSRP بشكل ثلاثي الأبعاد" loading="lazy"></iframe></div>
+      <img class="sim-poster" src="img/f4-1.jpg" width="1289" height="530" alt="خريطة تغطية RSRP لشبكة 4G في العاصمة الإدارية الجديدة" loading="lazy" decoding="async">
+      <div class="sim-actions"><a class="btn" href="coverage-4g-3d.html" target="_blank" rel="noopener">افتح العرض ثلاثي الأبعاد كامل الشاشة</a></div>
+      <p class="sim-hint">نفس خريطة الشكل 4.1 في الكتاب، بس السطح مرفوع بمقدار الإشارة.</p>
+    </div>
+
+    <div class="block">
+      <h2>5G NR · SS-RSRP</h2>
+      <div class="prose">
+        <p>نفس السطح لكن بمستوى <span class="latin">SS-RSRP</span> وستة عشر موقع <span class="latin">gNodeB</span>، وحول حافة السطح جدار ينزل إلى الأرض ليبين شكل الإشارة من الجانب.</p>
+      </div>
+      <div class="sim-frame"><iframe data-src="coverage-5g-3d.html" title="تغطية 5G SS-RSRP بشكل ثلاثي الأبعاد" loading="lazy"></iframe></div>
+      <img class="sim-poster" src="img/f4-2.jpg" width="1291" height="533" alt="خريطة تغطية SS-RSRP لشبكة 5G في نفس المنطقة" loading="lazy" decoding="async">
+      <div class="sim-actions"><a class="btn" href="coverage-5g-3d.html" target="_blank" rel="noopener">افتح العرض ثلاثي الأبعاد كامل الشاشة</a></div>
+      <p class="sim-hint">نفس خريطة الشكل 4.2 في الكتاب، بس السطح مرفوع بمقدار الإشارة.</p>
+    </div>
+
+    <div class="block">
+      <h2>4G و5G معًا: مين الأقوى في كل نقطة</h2>
+      <div class="prose">
+        <p>العرض الثالث يجمع الشبكتين على نفس المدينة: كل نقطة بتاخد لون الشبكة اللي إشارتها أقوى فيها، فتشوف على طول فين <span class="latin g4">4G</span> بيكسب وفين <span class="latin g5">5G</span> بيكسب. دوس على أي مكان في الخريطة يوريك تقدير مستوى الشبكتين في النقطة دي.</p>
+      </div>
+      <div class="sim-frame"><iframe data-src="coverage-4g-5g-3d.html" title="عرض ثلاثي الأبعاد يجمع تغطية 4G و5G ويقارن الشبكتين" loading="lazy"></iframe></div>
+      <div class="sim-mobile">
+        <div class="cmp" style="--pos:50%">
+          <img src="img/f4-1.jpg" alt="خريطة تغطية RSRP لشبكة 4G في العاصمة الإدارية الجديدة" width="1289" height="530">
+          <img class="top" src="img/f4-2.jpg" alt="خريطة تغطية SS-RSRP لشبكة 5G في نفس المنطقة" width="1291" height="533">
+          <span class="tag l">4G LTE</span><span class="tag r">5G NR</span>
+          <div class="bar"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="اسحب للمقارنة بين خريطة تغطية 4G وخريطة تغطية 5G">
+        </div>
+      </div>
+      <div class="sim-actions"><a class="btn" href="coverage-4g-5g-3d.html" target="_blank" rel="noopener">افتح العرض ثلاثي الأبعاد كامل الشاشة</a></div>
+      <p class="sim-hint">الأزرق يعني 4G أقوى، والوردي يعني 5G أقوى، والأصفر يعني الشبكتين متقاربين. على الموبايل بيظهر هنا شريط المقارنة المسطح، والزر بيفتح العرض ثلاثي الأبعاد على الشاشة كلها.</p>
+    </div>
+
+    <div class="block">
+      <h2>كيف تقرأ العرض؟</h2>
+      <div class="prose">
+        <ul class="list">
+          <li>اسحب بالماوس أو بالإصبع لتدوير المشهد، والعجلة أو إصبعان للتكبير والتصغير.</li>
+          <li>شريط «الارتفاع» يكبّر السطح رأسياً فقط، ولا يغيّر الألوان.</li>
+          <li>«دوران تلقائي» يلف المشهد وحده، و«من فوق» و«منظور مائل» يغيّران زاوية الكاميرا.</li>
+        </ul>
+      </div>
+      <div class="callout"><p>الارتفاع نسبي وليس مقياساً مطلقاً: نفس شريط الارتفاع على الشبكتين، فالفرق بين <span class="g4">4G</span> و<span class="g5">5G</span> يظهر في اللون وشكل السطح قبل ارتفاعه.</p></div>
+      <p class="sim-hint">على الموبايل بيظهر هنا خريطة التغطية المسطحة، والزر بيفتح العرض ثلاثي الأبعاد على الشاشة كلها مع تكبير بإصبعين وسحب للتدوير.</p>
+    </div>
+
+    <div class="block">
+      <h2>فيديو: إزاي الموبيل بيتنقل من 4G إلى 5G؟</h2>
+      <div class="prose">
+        <p>مشهد متحرك بيشرح الـ<span class="latin">Inter-RAT Handover</span>: الموبيل بيبدأ على شبكة <span class="latin g4">4G</span>، ولما إشارة الـ<span class="latin g4">4G</span> تضعف وإشارة الـ<span class="latin g5">5G</span> تبقى أقوى، الشبكة بتنقله لموقع <span class="latin g5">5G</span> من غير ما الجلسة تقطع.</p>
+      </div>
+      <figure class="video-block">
+        <video controls playsinline preload="none" poster="handover-4g-5g-poster.jpg" width="1280" height="720" title="انتقال الموبيل من 4G إلى 5G" aria-label="فيديو يشرح انتقال الموبيل من شبكة 4G إلى شبكة 5G خطوة بخطوة">
+          <source src="handover-4g-5g.mp4" type="video/mp4">
+          <p>متصفحك مش بيشغّل الفيديو ده. <a href="handover-4g-5g.mp4">نزّله من هنا</a>.</p>
+        </video>
+        <figcaption>
+          <p>سبع خطوات في 53 ثانية: قياس ← تقرير ← قرار ← تجهيز ← أمر ← اتصال ← تأكيد. المشهد ده لشبكة <span class="latin">5G SA</span> (مستقلة)؛ وفي <span class="latin">5G NSA</span> الموبيل بيفضل على <span class="latin g4">4G</span> وبيضيف <span class="latin g5">5G</span> جنبها <span class="latin">(EN-DC)</span>.</p>
+          <p class="note">الأرقام والعتبات اللي في الفيديو توضيحية للشرح، والشبكة هي اللي بتحددها، ودي مش مخرجات من <span class="latin">Atoll</span>.</p>
+          <p class="tip">على الموبايل دوس زر ملء الشاشة اللي في الفيديو عشان التفاصيل تبان أوضح.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================ MINUTE ============================ -->
+<section class="page" id="p-minute" data-title="المشروع في دقيقة" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">The project in a minute</div>
+      <h1>المشروع في دقيقة</h1>
+      <p class="lede">المشروع كله في شاشة واحدة: الهدف، ثم التجهيز، ثم أهم أربعة أرقام، ثم الخلاصة.</p>
+    </div>
+
+    <div class="block" style="margin-top:0">
+      <h2>الهدف</h2>
+      <div class="prose">
+        <p>قارنّا أداء شبكتي <span class="latin g4">4G LTE</span> و<span class="latin g5">5G NR</span> داخل برنامج <span class="latin">Atoll</span> في العاصمة الإدارية الجديدة. الشبكتان على نفس الخريطة ونفس ظروف المدينة ونفس كثافة المستخدمين، حتى يكون الفرق بين النتيجتين ناتجاً عن التقنية نفسها لا عن البيئة.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>التجهيز</h2>
+      <div class="flow">
+        <div><h4>التردد</h4><p><span class="num">1800 MHz</span> لشبكة <span class="latin g4">4G LTE</span> مقابل <span class="num">2600 MHz</span> لشبكة <span class="latin g5">5G NR</span>.</p></div>
+        <div><h4>المواقع</h4><p><span class="num">8</span> مواقع <span class="latin">eNodeB</span> لشبكة 4G مقابل <span class="num">16</span> موقع <span class="latin">gNodeB</span> لشبكة 5G، بارتفاع هوائي <span class="num">45 m</span>.</p></div>
+        <div><h4>الخريطة</h4><p>العاصمة الإدارية الجديدة، مساحة <span class="latin num">17.3 km × 6.9 km</span>، ونفس الخريطة الرقمية للشبكتين.</p></div>
+        <div><h4>المحاكاة</h4><p>نفس محاكاة <span class="latin">Monte Carlo</span> للشبكتين: <span class="num">100</span> تكرار، وكثافة <span class="num">2000 users/km²</span>.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>أهم الأرقام</h2>
+      <div class="legend"><span><i style="background:var(--g4)"></i>4G LTE</span><span><i style="background:var(--g5)"></i>5G NR</span></div>
+      <div class="bigs">
+        <div class="big"><div class="k">احتمالية التغطية</div><div class="v"><span class="a">93.2%</span><span class="arrow">←</span><span class="b">99.4%</span></div><div class="s">عتبة −110 dBm · جدول 4.1</div></div>
+        <div class="big"><div class="k">سرعة التنزيل</div><div class="v"><span class="a">5.97</span><span class="arrow">←</span><span class="b">272</span><span class="u">Mbps</span></div><div class="s">Baby Blue · High Speed Internet · جدول 4.4</div></div>
+        <div class="big"><div class="k">هوائيات MIMO</div><div class="v"><span class="a">2×2</span><span class="arrow">←</span><span class="b">64T64R</span></div><div class="s">Massive MIMO مع Beamforming ثلاثي الأبعاد · جدولا 3.1 و3.2</div></div>
+        <div class="big"><div class="k">SINR والكفاءة الطيفية</div><div class="v"><span class="a">3.2</span><span class="arrow">←</span><span class="b">9.8</span><span class="u">bps/Hz</span></div><div class="s">جودة الإشارة SINR أعلى في 5G · القسم 5.3</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>الخلاصة</h2>
+      <div class="callout g5"><p>التقنيتان متكاملتان: <span class="g4">4G</span> يعطي تغطية واسعة واتصالاً أساسياً، و<span class="g5">5G</span> يعطي سرعات وسعة أعلى بكثير لكنه يحتاج إلى مواقع أكثر. والتوصية نشر هجين 4G/5G يبدأ بـ <span class="latin">NSA</span> وينتقل تدريجياً إلى <span class="latin">SA</span>.</p></div>
+      <p>التفاصيل الكاملة في <a href="#ch4">الفصل الرابع</a>، وطريقة العمل خطوة بخطوة في <a href="#ch3">الفصل الثالث</a>.</p>
+
+      <figure class="qr">
+        <img src="img/site-qr.png" alt="كود QR يفتح موقع المشروع" width="392" height="392" loading="lazy" decoding="async">
+        <figcaption>امسح الكود تفتح الموقع</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="contact" aria-label="روابط التواصل">
+  <div class="wrap">
+    <h2 class="contact-title">تواصل مع فريق المشروع</h2>
+    <div class="contact-list">
+      <a class="contact-item" href="mailto:saidbazoo61@gmail.com">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 7.4 8.4 5.9 8.4-5.9"/></svg>
+        <span class="txt"><span class="lbl">البريد الإلكتروني</span></span>
+      </a>
+      <a class="contact-item" href="https://www.linkedin.com/in/said-bazoo-1b0592357" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.06c.53-.95 1.83-1.95 3.76-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.07-1.9-3.07-1.9 0-2.2 1.46-2.2 2.97V21h-4z"/></svg>
+        <span class="txt"><span class="lbl">لينكد إن</span></span>
+      </a>
+      <a class="contact-item" href="https://wa.me/201010963670" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.86 9.86 0 0 0 4.68 1.19h.01c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2zm5.76 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.04-1.14.16-3.24-.7-2.52-1.03-4.12-3.6-4.24-3.77-.12-.16-1.02-1.35-1.02-2.58s.64-1.83.87-2.08c.23-.25.5-.31.67-.31.17 0 .34 0 .49.01.16.01.37-.06.58.44.21.5.72 1.75.78 1.88.06.12.1.27.02.43-.08.16-.12.26-.24.4-.12.14-.26.32-.37.43-.12.12-.25.25-.11.49.14.24.62 1.03 1.34 1.67.92.82 1.7 1.08 1.94 1.2.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.18 1.26z"/></svg>
+        <span class="txt"><span class="lbl">واتساب</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">
+  <span>Performance Comparison of 4G LTE vs 5G NR Networks using Atoll Simulation Tool · 2026</span>
+  <a class="foot-inst" href="https://bhie.edu.eg/" target="_blank" rel="noopener noreferrer"><img class="foot-logo" src="img/institute-logo.png" alt="شعار المعهد العالي للهندسة ببلبيس" width="44" height="44" loading="lazy" decoding="async"><span>المعهد العالي للهندسة ببلبيس · قسم هندسة الإلكترونيات والاتصالات</span></a>
+</div></footer>
+
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
+<script src="i18n.js?v=20261222l"></script>
+<script src="app.js?v=20261222l"></script>
+</body>
+</html>
+
+</body></html>
