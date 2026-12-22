@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261222m">
+<link rel="stylesheet" href="style.css?v=20261222n">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
       <span class="sep" aria-hidden="true"></span>
       <a href="#supervisors" data-page="supervisors">المشرفون</a>
       <a href="#team" data-page="team">المنفذون</a>
-      <a href="#book" data-page="book">الكتاب</a>
+      <a href="#book" data-page="book">الكتاب والبرزنتيشن</a>
       <a href="#simulation" data-page="simulation">المحاكاة</a>
     </nav>
     <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English" title="Switch to English" lang="en">EN</button>
@@ -1139,12 +1139,12 @@
 </section>
 
 <!-- ============================ BOOK ============================ -->
-<section class="page" id="p-book" data-title="كتاب المشروع" hidden>
+<section class="page" id="p-book" data-title="الكتاب والبرزنتيشن" hidden>
   <div class="wrap">
     <div class="page-head">
-      <div class="eyebrow">Project Book</div>
-      <h1>كتاب المشروع</h1>
-      <p class="lede">النسخة الكاملة من كتاب المشروع كما تم تسليمه: ثمانية وستون صفحة من الغلاف إلى المراجع.</p>
+      <div class="eyebrow">Book · Presentation</div>
+      <h1>الكتاب والبرزنتيشن</h1>
+      <p class="lede">النسخة الكاملة من كتاب المشروع كما تم تسليمه: ثمانية وستون صفحة من الغلاف إلى المراجع، ومعها البرزنتيشن الذي عرض به المشروع في أربعة وتسعين سلايد.</p>
     </div>
 
     <div class="block" style="margin-top:0">
@@ -1160,6 +1160,27 @@
         </div>
       </div>
       <p class="book-hint">الكتاب بيتفتح في تاب جديد لو العارض مش ظاهر على الموبايل، أو استخدم زرار «حمّل نسخة PDF».</p>
+    </div>
+
+    <div class="block">
+      <h2>البرزنتيشن</h2>
+      <p>نفس المشروع في عرض تقديمي بالإنجليزي كما عرض: مقدمة <span class="latin">4G</span> و<span class="latin">5G</span>، وأساسيات التخطيط، وخطوات التخطيط في <span class="latin">Atoll</span>، ثم نتائج التغطية واختبار المناطق الثلاثة.</p>
+      <div class="book">
+        <div class="book-side">
+          <img class="book-cover" src="img/presentation-cover.jpg" alt="غلاف البرزنتيشن" width="1280" height="720" loading="lazy">
+          <p class="book-meta">PDF · 94 slides · 16:9 · 9.3 MB</p>
+          <a class="btn" href="book/presentation-4g-5g.pdf" target="_blank" rel="noopener">افتح البرزنتيشن</a>
+          <a class="btn ghost" href="book/presentation-4g-5g.pdf" download="البرزنتيشن - 4G LTE vs 5G NR.pdf">حمّل نسخة PDF</a>
+        </div>
+        <div class="book-view">
+          <div id="presHold" style="display:grid;place-items:center;gap:14px;min-height:360px;padding:24px;text-align:center">
+            <button class="btn" type="button" id="presOpen" data-src="book/presentation-4g-5g.pdf#view=FitH">اعرض البرزنتيشن هنا</button>
+            <p class="book-meta" style="text-align:center">94 slides · 9.3 MB</p>
+          </div>
+          <iframe id="presFrame" title="البرزنتيشن" hidden></iframe>
+        </div>
+      </div>
+      <p class="book-hint">البرزنتيشن بيتفتح في تاب جديد لو العارض مش ظاهر على الموبايل، أو استخدم زرار «حمّل نسخة PDF». الملف 9.3 ميجابايت، وبيتحمّل بس لما تدوس «اعرض البرزنتيشن هنا».</p>
     </div>
   </div>
 </section>
@@ -1326,8 +1347,9 @@
 </div></footer>
 
 <div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
-<script src="i18n.js?v=20261222m"></script>
-<script src="app.js?v=20261222m"></script>
+<script src="i18n.js?v=20261222n"></script>
+<script src="app.js?v=20261222n"></script>
+<script>(function(){var b=document.getElementById("presOpen"),f=document.getElementById("presFrame"),h=document.getElementById("presHold");if(!b||!f||!h)return;b.addEventListener("click",function(){f.src=b.getAttribute("data-src");f.hidden=false;h.hidden=true;});})();</script>
 </body>
 </html>
 
