@@ -276,4 +276,23 @@ img.avatar { object-fit: cover; object-position: 50% 22%; }
   .nav { order: 3; flex: 1 0 100%; padding-block: 2px; margin-inline: -4px; }
   .nav a { padding: 8px 12px; }
   body { overflow-x: hidden; }
+/* --- tables on phones: wrap inside the screen instead of being clipped ---
+   Cells wrap instead of running off the edge, headers stop being forced onto one
+   line, and the widest numeric tables scroll inside their own card with the row
+   labels pinned, so the page itself never scrolls sideways. */
+@media (max-width: 600px) {
+  .tbl-wrap { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; margin: 16px 0; }
+  table { font-size: 13px; line-height: 1.5; }
+  caption { font-size: 13.5px; padding: 10px 10px 4px; }
+  th, td { padding: 7px 8px; overflow-wrap: break-word; }
+  thead th { white-space: normal; font-size: 12px; line-height: 1.3; }
+  td.n, th.n { white-space: normal; }
+  tbody th { font-size: 13px; }
+  /* row labels stay in view while a wide table scrolls sideways */
+  tbody th[scope="row"] { position: sticky; inset-inline-start: 0; background: var(--surface); z-index: 1; }
+  thead th:first-child { position: sticky; inset-inline-start: 0; z-index: 2; }
+  /* 6+ column numeric tables: tighter cells so they fit or need far less scrolling */
+  table:has(thead th:nth-child(6)) { font-size: 12px; }
+  table:has(thead th:nth-child(6)) th,
+  table:has(thead th:nth-child(6)) td { padding: 6px 6px; }
 }
