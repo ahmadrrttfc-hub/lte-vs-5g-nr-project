@@ -349,6 +349,7 @@
 
   /* ---------- render everything (also after a language switch) ---------- */
   function renderAll() {
+    I18N.refresh();
     renderGloss($("#gSearch").value);
     buildTeam();
     build33(); build34();
@@ -356,8 +357,6 @@
     drawField(); build44();
     if (current) {
       railBuilt = {};
-      var page = $("#p-" + current);
-      buildRail(page); railBuilt[current] = true; startSpy(page);
       route("#" + current, { keepScroll: true });
     }
     I18N.refresh();

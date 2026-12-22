@@ -588,6 +588,7 @@
 
   var root = document.documentElement;
   var AR = /[\u0600-\u06FF]/;
+  var INLINE = { SPAN: 1, B: 1, A: 1, I: 1, BR: 1, SMALL: 1, STRONG: 1, EM: 1, CODE: 1, SUP: 1, SUB: 1, U: 1, MARK: 1, ABBR: 1, CITE: 1, TIME: 1 };
   var KEY = "lang";
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -612,8 +613,15 @@
       var skip = false;
       while (parent) { if (isSeen(parent)) { skip = true; break; } parent = parent.parentElement; }
       if (skip) continue;
+      var own = "";
+      for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) own += c.nodeValue;
+      if (!AR.test(own)) continue;
       var key = norm(el.textContent);
-      if (Object.prototype.hasOwnProperty.call(DICT, key)) {
+      var inlineOnly = true;
+      for (var k = 0; k < el.children.length; k++) {
+        if (!INLINE[el.children[k].tagName]) { inlineOnly = false; break; }
+      }
+      if (inlineOnly && Object.prototype.hasOwnProperty.call(DICT, key)) {
         seen.push(el);
         records.push({ el: el, ar: el.innerHTML, en: DICT[key] });
         continue;
