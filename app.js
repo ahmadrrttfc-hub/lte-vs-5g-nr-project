@@ -325,6 +325,7 @@
   var ME = "Said Ragab Baz Mohamed";
   var ME_LINK = "https://www.linkedin.com/in/said-bazoo-1b0592357";
   var AHMED_KARAM_LINK = "https://www.linkedin.com/in/ahmed-karam711";
+  var AHMED_ESMAIL_LINK = "https://www.linkedin.com/in/ahmed-esmail-4b1102398";
 
   function buildTeam() {
     $("#teamGrid").innerHTML = TEAM.map(function (n) {
@@ -333,11 +334,13 @@
     var av = pic
       ? '<img class="avatar" src="' + pic + '" alt="' + n + '" width="40" height="40" loading="lazy">'
       : '<span class="avatar" aria-hidden="true">' + ini + '</span>';
-      var nm = n === ME
-        ? '<a class="nm nm-link" href="' + ME_LINK + '" target="_blank" rel="noopener noreferrer">' + n + '</a>'
-        : n === "Ahmed Karam Ali Mohamed"
-          ? '<a class="nm nm-link" href="' + AHMED_KARAM_LINK + '" target="_blank" rel="noopener noreferrer">' + n + '</a>'
-          : '<span class="nm">' + n + '</span>';
+      var nmLink = n === ME ? ME_LINK
+        : n === "Ahmed Karam Ali Mohamed" ? AHMED_KARAM_LINK
+        : n === "Ahmed Esmail AbdelHalim ElSayed" ? AHMED_ESMAIL_LINK
+        : "";
+      var nm = nmLink
+        ? '<a class="nm nm-link" href="' + nmLink + '" target="_blank" rel="noopener noreferrer">' + n + '</a>'
+        : '<span class="nm">' + n + '</span>';
       return '<div class="member' + (pic ? ' member-me' : '') + '">' + av + nm + '</div>';
     }).join("");
   }
